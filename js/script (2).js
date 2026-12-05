@@ -1,5 +1,5 @@
 // ============================================
-// PowerTools Pro - Multi-language Store Script
+// STEEL Tools Pro - Multi-language Store Script
 // Updated with local ./images/ paths + Dark Mode
 // ============================================
 
