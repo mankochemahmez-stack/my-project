@@ -215,7 +215,7 @@ const products = [
   {
     id: 14,
     category: "saw",
-    image: "images/products/TRONÇONNEUSE A CHAÎNE ÉLECTROPORTATIF PROFESSIONN....jpg",
+    image: "21RS-2.jpg",
     price: 12500,
     names: {
       ar: "منشار سلسلة لاسلكي احترافي",
