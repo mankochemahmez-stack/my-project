@@ -215,7 +215,7 @@ const products = [
   {
     id: 14,
     category: "saw",
-    image: "21RS-2.jpg",
+    image: "images/products/21RS-2.jpg",
     price: 12500,
     names: {
       ar: "منشار سلسلة لاسلكي احترافي",
