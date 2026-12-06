@@ -114,12 +114,17 @@ html.dark .product-card.is-selected {
   background-color: #16a34a !important;
 }
 
-/* ---------- Square Product Images ---------- */
+/* ---------- Square Product Images (Balanced & Non-Stretching) ---------- */
 .img-glow-container {
   position: relative;
   overflow: hidden;
+  width: 100%;
   aspect-ratio: 1 / 1;
+  max-height: 260px;
   background-color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 html.dark .img-glow-container {
@@ -128,7 +133,8 @@ html.dark .img-glow-container {
 
 .product-img {
   width: 100%;
-  height: 100%;
+  height: 100% !important;
+  max-height: 260px;
   object-fit: contain !important;
   background-color: #f8fafc;
   padding: 10px;
@@ -141,6 +147,9 @@ html.dark .product-img {
 .product-square-frame {
   aspect-ratio: 1 / 1;
   width: 100%;
+  max-width: 320px;
+  max-height: 320px;
+  margin: 0 auto;
   background-color: #f8fafc;
   padding: 12px;
   display: flex;
