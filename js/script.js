@@ -4,6 +4,68 @@
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaejydrb';
 
+// ---------- All 58 Algerian Wilayas & Communes ----------
+const algeriaWilayas = {
+  "01 - أدرار": ["أدرار", "أولاد أحمد تيمي", "تسابيت", "تيمي", "أقبلي", "زاوية كنتة", "رقان", "إن زغمير", "تيت", "سالي"],
+  "02 - الشلف": ["الشلف", "تنس", "بني حواء", "أبو الحسن", "تاجنة", "بني راشد", "المرسى", "الكريمية", "وادي الفضة", "بوقادير", "الزبوجة", "أولاد فارس", "الظهرة"],
+  "03 - الأغواط": ["الأغواط", "آفلو", "قصر الحيران", "بن ناصر بن شهرة", "سيدي مخلوف", "حاسي الرمل", "عين ماضي", "تاجموت", "القلتة", "بريدة"],
+  "04 - أم البواقي": ["أم البواقي", "عين البيضاء", "عين مليلة", "عين كرشة", "مسكيانة", "فكيرينة", "سوق نعمان", "قصر الصباحي", "الرحية", "الضلعة"],
+  "05 - باتنة": ["باتنة", "بريكة", "أريس", "مروانة", "عين التوتة", "نقاوس", "تازولت", "رأس العيون", "معافة", "سريانة", "الشمرة", "ثنية العابد"],
+  "06 - بجاية": ["بجاية", "أقبو", "صدوق", "تازmalt", "خراطة", "سيدي عيش", "أميزور", "إغيل علي", "أوقاس", "تالة حمزة", "بارباشا"],
+  "07 - بسكرة": ["بسكرة", "سيدي عقبة", "طولقة", "أولاد جلال", "سيدي خالد", "زريبة الوادي", "القنطرة", "مشونش", "لشانة", "فوغالة"],
+  "08 - بشار": ["بشار", "العبادلة", "القنادسة", "بني ونيف", "لحمر", "تاغيت", "إقلي", "مشرع هواري بومدين", "بني عباس", "كرزاز"],
+  "09 - البليدة": ["البليدة", "بوفاريك", "الأربعاء", "موزاية", "بني تامو", "بوقرة", "وادي العلايق", "الشريعة", "العفرون", "بني مراد"],
+  "10 - البويرة": ["البويرة", "الأخضرية", "سور الغزلان", "بشلول", "الهاشمية", "عين بسام", "مشدالة", "برج أوخريص", "قادرية", "بئر غبالو"],
+  "11 - تمنراست": ["تمنراست", "أبلسة", "إدلس", "تازروك", "عين صالح", "إن غار", "تيدكلت", "فقارة الزوى"],
+  "12 - تبسة": ["تبسة", "الشريعة", "بئر العاتر", "الونزة", "العقلة", "مرسط", "أم علي", "الحويجبات", "نقرين", "الماء الأبيض"],
+  "13 - تلمسان": ["تلمسان", "مغنية", "الغزوات", "رمشي", "سبدو", "ندجمة", "هنين", "بني سنوس", "باب العسة", "صبرة"],
+  "14 - تيارت": ["تيارت", "السوقر", "قصر الشلالة", "مهدية", "فرندة", "رحوية", "عين الذهب", "دحموني", "مدروسة", "مغيلة"],
+  "15 - تيزي وزو": ["تيزي وزو", "عزازقة", "ذراع الميزان", "الأربعاء ناث إيراثن", "تيقزيرت", "بني دوالة", "واضية", "مكلا", "بوغني", "عين الحمام"],
+  "16 - الجزائر": ["الجزائر الوسطى", "باب الوادي", "حسين داي", "بئر مراد رايس", "الحراش", "الدار البيضاء", "الرويبة", "براقي", "بوزريعة", "الشراقة", "زرالدة", "درارية", "عين البنيان", "المحمدية", "باش جراح"],
+  "17 - الجلفة": ["الجلفة", "مسعد", "عين وسارة", "حاسي بحبح", "الشارف", "فيض البطمة", "دار الشيوخ", "حد الصحاري", "البيرين", "الإدريسية"],
+  "18 - جيجل": ["جيجل", "الطاهير", "الميلية", "الشقفة", "زيامة منصورية", "العنصر", "سيدي معروف", "قوس", "جيملة", "الأمير عبد القادر"],
+  "19 - سطيف": ["سطيف", "العلمة", "عين ولمان", "بوقاعة", "بني عزيز", "صالح باي", "حمام قرقور", "عين أرنات", "ماكلو", "بئر العرش"],
+  "20 - سعيدة": ["سعيدة", "الحساسنة", "سيدي بوبكر", "يوب", "عين السلطان", "أولاد إبراهيم", "مولاي العربي", "تيرسين"],
+  "21 - سكيكدة": ["سكيكدة", "عزابة", "القل", "تمالوس", "الحروش", "رمضان جمال", "بن عزوز", "سيدي مزغيش", "الحدائق", "زيتونة"],
+  "22 - سيدي بلعباس": ["سيدي بلعباس", "تلاغ", "بن باديس", "سفيزف", "رأس الماء", "مرحوم", "مولاي سليسن", "تسالة", "عين البرد", "مصطفى بن إبراهيم"],
+  "23 - عنابة": ["عنابة", "البوني", "الحجار", "عين الباردة", "شطايبي", "برحال", "سرايدي", "التريعات", "واد العنب"],
+  "24 - قالمة": ["قالمة", "بوشقوف", "هيليوبوليس", "وادي الزناتي", "قلعة بوصبع", "حمام دباغ", "عين مخلوف", "تاملوكة", "لخزارة"],
+  "25 - قسنطينة": ["قسنطينة", "الخروب", "عين عبيد", "زيغود يوسف", "حامة بوزيان", "ديدوش مراد", "ابن زياد", "مسعود بوجريو", "عين السمارة", "أولاد رحمون"],
+  "26 - المدية": ["المدية", "البرواقية", "قصر البخاري", "بني سليمان", "تابلاط", "العزيزية", "سي المحجوب", "وادي حربيل", "شلالة العذاورة", "عوامري"],
+  "27 - مستغانم": ["مستغانم", "سيدي لخضر", "عشعاشة", "ماسرة", "سيدي علي", "بوقيراط", "حاسي ماماش", "عين تادلس", "خير الدين", "مزغران"],
+  "28 - المسيلة": ["المسيلة", "بوسعادة", "سيدي عيسى", "مقرة", "حمام الضلعة", "عين الملح", "بن سرور", "أولاد دراج", "جبل مساعد", "الهامل"],
+  "29 - معسكر": ["معسكر", "المحمدية", "سيق", "تيغنيف", "غريس", "وادي الأبطال", "عقاز", "علاءمية", "زهانة", "بوحنيفية"],
+  "30 - ورقلة": ["ورقلة", "حاسي مسعود", "الرويسات", "أنقوسة", "سيدي خويلد", "تقرت", "تماسين", "المقارين", "الطيبات", "البرمة"],
+  "31 - وهران": ["وهران", "بئر الجير", "السانية", "أرزيو", "بطيوة", "عين الترك", "وادي تليلات", "قديل", "الكرمة", "مسرغين"],
+  "32 - البيض": ["البيض", "الأبيض سيدي الشيخ", "بوقطب", "بريزينة", "الرقاصة", "توسمولين", "شلالة", "بوسمغون"],
+  "33 - إليزي": ["إليزي", "إن أمناس", "جانت", "برج الحواس", "الدبداب", "برج عمر إدريس"],
+  "34 - برج بوعريريج": ["برج بوعريريج", "رأس الوادي", "المنصورة", "مجانة", "برج الغدير", "بئر قاصد علي", "عين تاغروت", "الجعافرة", "تقلعيت"],
+  "35 - بومرداس": ["بومرداس", "الثنية", "برج منايل", "دلس", "خميس الخشنة", "بودواو", "يسر", "أولاد موسى", "تجلين", "بغلية"],
+  "36 - الطارف": ["الطارف", "القالة", "البسباس", "الذرعان", "بن مهيدي", "بوثلجة", "العصفور", "الشط", "العيون"],
+  "37 - تندوف": ["تندوف", "أم العسل"],
+  "38 - تيسمسيلت": ["تيسمسيلت", "ثنية الحد", "برج الأمير عبد القادر", "الأزهرية", "لرجام", "عماري", "خميستي", "سيدي عابد"],
+  "39 - الوادي": ["الوادي", "الرباح", "الدبيلة", "البياضة", "جامعة", "المغير", "أم الطيور", "سيدي عمران", "الطالب العربي", "حساني عبد الكريم"],
+  "40 - خنشلة": ["خنشلة", "قايس", "الحامة", "أولاد رشاش", "ششار", "بابار", "بوحمامة", "متوسة"],
+  "41 - سوق أهراس": ["سوق أهراس", "سدراتة", "تاورة", "الحدادة", "مداوروش", "المشروحة", "أولاد إدريس", "الرقاعية"],
+  "42 - تيبازة": ["تيبازة", "القليعة", "شرشال", "حجوط", "فوكة", "بواسماعيل", "سيدي غيلاس", "الداموس", "أحمر العين", "الحطاطبة"],
+  "43 - ميلة": ["ميلة", "شلغوم العيد", "فرجيوة", "تاجنانت", "وادي النجاء", "تلاغمة", "بوحاتم", "ترعي باينان", "زغاية", "سيدي مروان"],
+  "44 - عين الدفلى": ["عين الدفلى", "مليانة", "خميس مليانة", "العطاف", "الروينة", "جندل", "برج الأمير خالد", "عريب", "بطحية", "طيب"],
+  "45 - النعامة": ["النعامة", "المشرية", "عين الصفراء", "مغرار", "عسلة", "تيوت", "سفيسيفة"],
+  "46 - عين تموشنت": ["عين تموشنت", "بني صاف", "حمام بوحجر", "العامرية", "ولهاصة الغرابة", "تارقة", "أغلال", "المالح"],
+  "47 - غرداية": ["غرداية", "متليلي", "بريان", "القرارة", "العطف", "المنيعة", "حاسي الفحل", "سبسب", "ضاية بن ضحوة"],
+  "48 - غليزان": ["غليزان", "وادي رهيو", "مازونة", "الحمادنة", "يلل", "عمي موسى", "زمورة", "منداس", "سيدي خطاب", "جديوية"],
+  "49 - المنيعة": ["المنيعة", "حاسي القارة", "حاسي الفحل"],
+  "50 - برج باجي مختار": ["برج باجي مختار", "تيمياوين"],
+  "51 - أولاد جلال": ["أولاد جلال", "سيدي خالد", "الدوسن", "راس الميعاد", "البسباس", "الشعيبة"],
+  "52 - بني عباس": ["بني عباس", "إقلي", "كرزاز", "تامترت", "بني يخلف", "الواتة", "أولاد خضير"],
+  "53 - إن صالح": ["إن صالح", "إن غار", "فقارة الزوى"],
+  "54 - إن قزام": ["إن قزام", "تين زواتين"],
+  "55 - تقرت": ["تقرت", "تماسين", "المقارين", "الطيبات", "البرمة", "المنقر", "نزلة", "سيدي سليمان"],
+  "56 - جانت": ["جانت", "برج الحواس"],
+  "57 - المغير": ["المغير", "جامعة", "أم الطيور", "سيدي عمران", "سيدي خليل", "سطيل"],
+  "58 - المنيعة (الجنوب)": ["المنيعة", "حاسي القارة"]
+};
+
 // ---------- Translations ----------
 const translations = {
   ar: {
@@ -13,7 +75,7 @@ const translations = {
     navProducts: "المنتجات",
     navAbout: "من نحن",
     navOrder: "اطلب الآن",
-    heroBadge: "🔧 أدوات احترافية بأسعار منافسة",
+    heroBadge: "أدوات احترافية بأسعار منافسة",
     heroTitle: "مرحباً بكم في متجر STEEL Tools",
     heroDesc: "نوفر لكم أفضل المثاقب الكهربائية والمناشير ولواحقها بجودة عالية وأسعار مناسبة. اطلب الآن واستلم إشعاراً فورياً!",
     btnProducts: "تصفح المنتجات",
@@ -47,9 +109,15 @@ const translations = {
     labelPhone: "رقم الهاتف *",
     labelProduct: "المنتج المطلوب *",
     selectProduct: "اختر المنتج",
+    labelWilaya: "الولاية *",
+    selectWilaya: "اختر الولاية",
+    labelCommune: "البلدية *",
+    selectCommune: "اختر البلدية",
+    labelDeliveryType: "نوع التوصيل *",
+    deliveryHome: "للمنزل",
+    deliveryOffice: "للمكتب (Stop Desk)",
     labelQty: "الكمية",
-    labelCity: "المدينة / المنطقة",
-    labelNotes: "ملاحظات إضافية",
+    labelNotes: "ملاحظات إضافية / العنوان التفصيلي",
     btnSubmit: "إرسال الطلب",
     formNote: "* الحقول المطلوبة. سنتصل بك خلال دقائق لتأكيد الطلب.",
     successTitle: "تم إرسال طلبك بنجاح!",
@@ -61,8 +129,7 @@ const translations = {
     btnOrderThis: "اطلب هذا المنتج",
     currency: "د.ج",
     addToOrder: "أضف للطلب",
-    darkMode: "الوضع الداكن",
-    lightMode: "الوضع الفاتح",
+    selectedProduct: "✓ محدَّد",
     deliveryBar: "⚡ التوصيل خلال 48 ساعة فقط | توصيل سريع وآمن إلى باب منزلك",
     callUs: "اتصل بنا",
     adviceTitle: "محتاج نصيحة قبل ما تطلب؟",
@@ -76,7 +143,7 @@ const translations = {
     navProducts: "Produits",
     navAbout: "À propos",
     navOrder: "Commander",
-    heroBadge: "🔧 Outils professionnels à prix compétitifs",
+    heroBadge: "Outils professionnels à prix compétitifs",
     heroTitle: "Bienvenue chez STEEL Tools",
     heroDesc: "Nous vous proposons les meilleures perceuses électriques, scies et accessoires de haute qualité à des prix abordables. Commandez maintenant et recevez une notification immédiate !",
     btnProducts: "Voir les produits",
@@ -110,9 +177,15 @@ const translations = {
     labelPhone: "Numéro de téléphone *",
     labelProduct: "Produit souhaité *",
     selectProduct: "Choisir un produit",
+    labelWilaya: "Wilaya *",
+    selectWilaya: "Choisir la wilaya",
+    labelCommune: "Commune *",
+    selectCommune: "Choisir la commune",
+    labelDeliveryType: "Type de livraison *",
+    deliveryHome: "À domicile",
+    deliveryOffice: "Au bureau (Stop Desk)",
     labelQty: "Quantité",
-    labelCity: "Ville / Région",
-    labelNotes: "Notes supplémentaires",
+    labelNotes: "Notes supplémentaires / Adresse détaillée",
     btnSubmit: "Envoyer la commande",
     formNote: "* Champs obligatoires. Nous vous appellerons dans quelques minutes.",
     successTitle: "Commande envoyée avec succès !",
@@ -124,8 +197,7 @@ const translations = {
     btnOrderThis: "Commander ce produit",
     currency: "DZD",
     addToOrder: "Ajouter à la commande",
-    darkMode: "Mode sombre",
-    lightMode: "Mode clair",
+    selectedProduct: "✓ Sélectionné",
     deliveryBar: "⚡ Livraison sous 48h seulement | Livraison rapide et sécurisée",
     callUs: "Appelez-nous",
     adviceTitle: "Besoin d'un conseil avant de commander ?",
@@ -139,7 +211,7 @@ const translations = {
     navProducts: "Products",
     navAbout: "About Us",
     navOrder: "Order Now",
-    heroBadge: "🔧 Professional tools at competitive prices",
+    heroBadge: "Professional tools at competitive prices",
     heroTitle: "Welcome to STEEL Tools",
     heroDesc: "We offer the best electric drills, saws and accessories with high quality and fair prices. Order now and get instant notification!",
     btnProducts: "Browse Products",
@@ -173,9 +245,15 @@ const translations = {
     labelPhone: "Phone Number *",
     labelProduct: "Desired Product *",
     selectProduct: "Select a product",
+    labelWilaya: "Wilaya *",
+    selectWilaya: "Select Wilaya",
+    labelCommune: "Commune *",
+    selectCommune: "Select Commune",
+    labelDeliveryType: "Delivery Type *",
+    deliveryHome: "Home Delivery",
+    deliveryOffice: "Office / Stop Desk",
     labelQty: "Quantity",
-    labelCity: "City / Region",
-    labelNotes: "Additional notes",
+    labelNotes: "Additional notes / Detailed address",
     btnSubmit: "Submit Order",
     formNote: "* Required fields. We will call you within minutes.",
     successTitle: "Your order was sent successfully!",
@@ -187,8 +265,7 @@ const translations = {
     btnOrderThis: "Order this product",
     currency: "DZD",
     addToOrder: "Add to Order",
-    darkMode: "Dark Mode",
-    lightMode: "Light Mode",
+    selectedProduct: "✓ Selected",
     deliveryBar: "⚡ Delivery within 48 hours only | Fast & safe delivery to your door",
     callUs: "Call Us",
     adviceTitle: "Need advice before ordering?",
@@ -196,8 +273,6 @@ const translations = {
     callMe: "Call Me"
   }
 };
-
-// Note: products array is loaded from js/products-data.js
 
 // ---------- State ----------
 let currentLang = localStorage.getItem('preferredLang') || 'ar';
@@ -209,6 +284,8 @@ let isDarkMode = localStorage.getItem('darkMode') === 'true';
 const langSwitcher = document.getElementById('langSwitcher');
 const productsGrid = document.getElementById('productsGrid');
 const productSelect = document.getElementById('productSelect');
+const wilayaSelect = document.getElementById('wilayaSelect');
+const communeSelect = document.getElementById('communeSelect');
 const orderForm = document.getElementById('orderForm');
 const successMessage = document.getElementById('successMessage');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -231,6 +308,38 @@ function applyDarkMode(enable) {
   }
 }
 
+// ---------- Wilayas & Communes Populate ----------
+function populateWilayas() {
+  if (!wilayaSelect) return;
+  const currentWilaya = wilayaSelect.value;
+  const t = translations[currentLang];
+
+  wilayaSelect.innerHTML = `<option value="">${t.selectWilaya}</option>` +
+    Object.keys(algeriaWilayas)
+      .map(w => `<option value="${w}">${w}</option>`)
+      .join('');
+
+  if (currentWilaya && algeriaWilayas[currentWilaya]) {
+    wilayaSelect.value = currentWilaya;
+    populateCommunes(currentWilaya);
+  } else {
+    populateCommunes('');
+  }
+}
+
+function populateCommunes(wilayaName, selectedCommune = '') {
+  if (!communeSelect) return;
+  const t = translations[currentLang];
+  const communes = algeriaWilayas[wilayaName] || [];
+
+  communeSelect.innerHTML = `<option value="">${t.selectCommune}</option>` +
+    communes.map(c => `<option value="${c}">${c}</option>`).join('');
+
+  if (selectedCommune && communes.includes(selectedCommune)) {
+    communeSelect.value = selectedCommune;
+  }
+}
+
 // ---------- Language Functions ----------
 function setLanguage(lang) {
   currentLang = lang;
@@ -248,32 +357,79 @@ function setLanguage(lang) {
   
   const nameInput = document.getElementById('customerName');
   const phoneInput = document.getElementById('customerPhone');
-  const cityInput = document.getElementById('city');
   const notesInput = document.getElementById('notes');
   
   if (lang === 'ar') {
     nameInput.placeholder = 'أدخل اسمك الكامل';
     phoneInput.placeholder = '05xxxxxxxx';
-    cityInput.placeholder = 'مثال: الجزائر / قسنطينة';
-    notesInput.placeholder = 'أي تفاصيل إضافية عن طلبك...';
+    notesInput.placeholder = 'الحي، الشارع، أو أي تفاصيل إضافية...';
   } else if (lang === 'fr') {
     nameInput.placeholder = 'Entrez votre nom complet';
     phoneInput.placeholder = '06xxxxxxxx';
-    cityInput.placeholder = 'Ex: Alger / Constantine';
-    notesInput.placeholder = 'Détails supplémentaires...';
+    notesInput.placeholder = 'Quartier, rue, ou détails supplémentaires...';
   } else {
     nameInput.placeholder = 'Enter your full name';
     phoneInput.placeholder = '05xxxxxxxx';
-    cityInput.placeholder = 'e.g. Algiers / Constantine';
-    notesInput.placeholder = 'Any additional details...';
+    notesInput.placeholder = 'Neighborhood, street, or additional details...';
   }
   
   renderProducts();
   populateProductSelect();
+  populateWilayas();
   langSwitcher.value = lang;
 }
 
-// ---------- Products Rendering ----------
+// ---------- Product Specifications Helper ----------
+function buildProductSpecs(product) {
+  const titleText = `${product.names.ar} ${product.descs.ar}`;
+  const isSaw = product.category === 'saw';
+  const isAcc = product.category === 'accessory';
+
+  let batterySpec = isSaw || isAcc ? 'حسب الطقم / شاحن مرفق' : 'بطاريتان (2x Li-ion) + شاحن';
+  if (titleText.includes('36V')) batterySpec = 'بطاريتان (2x 36V) + شاحن سريع';
+  else if (titleText.includes('21V')) batterySpec = 'بطاريتان (2x 21V) + شاحن';
+
+  let powerSpec = titleText.includes('36V')
+    ? '36V عالية العزم'
+    : titleText.includes('21V')
+      ? '21V احترافي'
+      : isSaw
+        ? 'محرك عالي السرعة للقطع'
+        : 'مواصفات عملية موثوقة';
+
+  let kitSpec = isSaw
+    ? 'منشار سلسلة + بطارية/شاحن + ملحقات القطع'
+    : isAcc
+      ? 'ملحقات ولواحق أصلية لمتجر STEEL Tools'
+      : 'جهاز + بطاريات + شاحن + لقم وملحقات';
+
+  if (currentLang === 'fr') {
+    return [
+      `Batterie : ${isSaw || isAcc ? 'Selon pack / chargeur inclus' : '2 batteries Li-ion + chargeur'}`,
+      `Puissance : ${powerSpec}`,
+      `Contenu : ${kitSpec}`,
+      `Garantie : Produit neuf avec suivi commande`
+    ];
+  }
+
+  if (currentLang === 'en') {
+    return [
+      `Battery: ${isSaw || isAcc ? 'Per kit / charger included' : '2x Li-ion batteries + charger'}`,
+      `Power: ${powerSpec}`,
+      `Included: ${kitSpec}`,
+      `Warranty: Brand new item with order support`
+    ];
+  }
+
+  return [
+    `البطاريات: ${batterySpec}`,
+    `الطاقة / الأداء: ${powerSpec}`,
+    `المحتويات: ${kitSpec}`,
+    `التوصيل: متوفر لجميع الولايات (للمنزل أو للمكتب)`
+  ];
+}
+
+// ---------- Products Rendering (Square Image Container) ----------
 function renderProducts() {
   if (typeof products === 'undefined') {
     productsGrid.innerHTML = '<p class="col-span-full text-center text-red-500">خطأ: ملف المنتجات غير محمل</p>';
@@ -284,13 +440,17 @@ function renderProducts() {
     ? products 
     : products.filter(p => p.category === currentFilter);
   
-  productsGrid.innerHTML = filtered.map(product => `
-    <div class="product-card glass-card rounded-2xl overflow-hidden cursor-pointer group" data-id="${product.id}">
+  productsGrid.innerHTML = filtered.map(product => {
+    const isSelected = selectedProductId === product.id;
+    const btnText = isSelected ? translations[currentLang].selectedProduct : translations[currentLang].addToOrder;
+
+    return `
+    <div class="product-card glass-card rounded-2xl overflow-hidden cursor-pointer group ${isSelected ? 'is-selected' : ''}" data-id="${product.id}">
       <div class="relative overflow-hidden img-glow-container">
         <img src="${product.image}" alt="${product.names[currentLang]}" 
-             class="w-full h-52 object-cover product-img transition-all duration-500"
+             class="product-img"
              loading="lazy"
-             onerror="this.src='https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&h=400&fit=crop'">
+             onerror="this.src='https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&h=600&fit=crop'">
         <span class="absolute top-3 left-3 badge ${product.category === 'drill' ? 'badge-new' : product.category === 'saw' ? 'badge-sale' : 'badge-acc'}">
           ${product.category === 'drill' ? (currentLang === 'ar' ? 'مثقاب' : currentLang === 'fr' ? 'Perceuse' : 'Drill') : 
             product.category === 'saw' ? (currentLang === 'ar' ? 'منشار' : currentLang === 'fr' ? 'Scie' : 'Saw') :
@@ -300,16 +460,17 @@ function renderProducts() {
       <div class="p-5">
         <h3 class="font-bold text-lg mb-2 line-clamp-2 group-hover:text-primary-500 transition">${product.names[currentLang]}</h3>
         <p class="text-gray-500 dark:text-gray-400 text-sm mb-3 line-clamp-2">${product.descs[currentLang]}</p>
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-primary-600 dark:text-primary-400 font-bold text-xl">${product.price.toLocaleString()} ${translations[currentLang].currency}</span>
-          <button class="order-product-btn bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg hover:shadow-primary-500/50"
+          <button class="order-product-btn bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition"
                   data-id="${product.id}">
-            ${translations[currentLang].addToOrder}
+            ${btnText}
           </button>
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
   
   document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', (e) => {
@@ -325,6 +486,7 @@ function renderProducts() {
       const id = parseInt(btn.dataset.id);
       selectedProductId = id;
       productSelect.value = id;
+      renderProducts();
       document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
     });
   });
@@ -341,16 +503,34 @@ function populateProductSelect() {
   }
 }
 
-// ---------- Modal ----------
+// ---------- Product Details Window / Modal ----------
 function openProductModal(id) {
   const product = products.find(p => p.id === id);
   if (!product) return;
-  
-  document.getElementById('modalImage').src = product.image;
+
+  const badgeEl = document.getElementById('modalCategoryBadge');
+  const catLabel = product.category === 'drill'
+    ? (currentLang === 'ar' ? 'مثقاب' : currentLang === 'fr' ? 'Perceuse' : 'Drill')
+    : product.category === 'saw'
+      ? (currentLang === 'ar' ? 'منشار' : currentLang === 'fr' ? 'Scie' : 'Saw')
+      : (currentLang === 'ar' ? 'لاحق' : currentLang === 'fr' ? 'Accessoire' : 'Accessory');
+
+  badgeEl.textContent = catLabel;
+  badgeEl.className = `badge ${product.category === 'drill' ? 'badge-new' : product.category === 'saw' ? 'badge-sale' : 'badge-acc'}`;
+
+  const modalImg = document.getElementById('modalImage');
+  modalImg.src = product.image;
+  modalImg.alt = product.names[currentLang];
+
   document.getElementById('modalTitle').textContent = product.names[currentLang];
   document.getElementById('modalPrice').textContent = `${product.price.toLocaleString()} ${translations[currentLang].currency}`;
   document.getElementById('modalDesc').textContent = product.descs[currentLang];
-  
+
+  const specsList = document.getElementById('modalSpecsList');
+  specsList.innerHTML = buildProductSpecs(product)
+    .map(item => `<li class="flex items-start gap-2"><span>•</span><span>${item}</span></li>`)
+    .join('');
+
   selectedProductId = id;
   productModal.classList.remove('hidden');
   productModal.classList.add('flex');
@@ -361,26 +541,31 @@ function closeProductModal() {
   productModal.classList.remove('flex');
 }
 
-// ---------- Form Handling ----------
+// ---------- Form Handling (Formspree Integration) ----------
 orderForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   
   const submitBtn = document.getElementById('submitBtn');
   const originalText = submitBtn.innerHTML;
+  const deliveryRadio = document.querySelector('input[name="deliveryType"]:checked');
+  const deliveryTypeValue = deliveryRadio ? deliveryRadio.value : 'home';
+  const deliveryTypeLabel = deliveryTypeValue === 'office'
+    ? translations[currentLang].deliveryOffice
+    : translations[currentLang].deliveryHome;
   
   submitBtn.classList.add('btn-loading');
-  submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-  </svg> <span>${currentLang === 'ar' ? 'جاري الإرسال...' : currentLang === 'fr' ? 'Envoi...' : 'Sending...'}</span>`;
+  submitBtn.innerHTML = `<span>${currentLang === 'ar' ? 'جاري الإرسال...' : currentLang === 'fr' ? 'Envoi...' : 'Sending...'}</span>`;
   
   const formData = {
     name: document.getElementById('customerName').value.trim(),
     phone: document.getElementById('customerPhone').value.trim(),
     productId: productSelect.value,
     productName: productSelect.options[productSelect.selectedIndex]?.text || '',
+    wilaya: wilayaSelect.value,
+    commune: communeSelect.value,
+    deliveryType: deliveryTypeValue,
+    deliveryTypeLabel: deliveryTypeLabel,
     quantity: document.getElementById('quantity').value,
-    city: document.getElementById('city').value.trim(),
     notes: document.getElementById('notes').value.trim(),
     language: currentLang,
     timestamp: new Date().toISOString()
@@ -409,10 +594,12 @@ orderForm.addEventListener('submit', async (e) => {
     
     setTimeout(() => {
       orderForm.reset();
+      populateCommunes('');
       orderForm.classList.remove('hidden');
       successMessage.classList.add('hidden');
       selectedProductId = null;
       productSelect.value = '';
+      renderProducts();
     }, 8000);
     
   } catch (error) {
@@ -425,6 +612,10 @@ orderForm.addEventListener('submit', async (e) => {
 
 // ---------- Event Listeners ----------
 langSwitcher.addEventListener('change', (e) => setLanguage(e.target.value));
+
+wilayaSelect.addEventListener('change', (e) => {
+  populateCommunes(e.target.value);
+});
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -448,7 +639,10 @@ productModal.addEventListener('click', (e) => {
 
 modalOrderBtn.addEventListener('click', () => {
   closeProductModal();
-  if (selectedProductId) productSelect.value = selectedProductId;
+  if (selectedProductId) {
+    productSelect.value = selectedProductId;
+    renderProducts();
+  }
   document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
 });
 
@@ -481,7 +675,6 @@ document.addEventListener('DOMContentLoaded', () => {
     dot.addEventListener('click', () => goTo(parseInt(dot.dataset.slide)));
   });
 
-  // Auto play
   setInterval(() => {
     goTo((current + 1) % total);
   }, 4500);
@@ -497,18 +690,12 @@ if (adviceForm) {
     const phone = document.getElementById('advicePhone').value.trim();
     const notes = document.getElementById('adviceNotes').value.trim();
 
-    // Save locally
     const requests = JSON.parse(localStorage.getItem('advice_requests') || '[]');
     requests.push({ phone, notes, time: new Date().toISOString() });
     localStorage.setItem('advice_requests', JSON.stringify(requests));
 
-    // Show success
     adviceForm.classList.add('hidden');
     document.getElementById('adviceSuccess').classList.remove('hidden');
-
-    // Optional: open WhatsApp
-    // const msg = encodeURIComponent(`مرحبا، أريد استشارة قبل الطلب. رقمي: ${phone}\\n${notes}`);
-    // window.open(`https://wa.me/213699229208?text=${msg}`, '_blank');
 
     setTimeout(() => {
       adviceForm.reset();
