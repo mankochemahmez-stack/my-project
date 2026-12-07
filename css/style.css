@@ -1,5 +1,6 @@
 /* ============================================
-   STEEL Tools - Lightweight Styles (Version 1 Base)
+   SSTEEL Tools - Lightweight & Custom Theme Styles
+   Primary Color: #00B7EB | Day BG: Light Gray (#f1f5f9)
    ============================================ */
 
 html[dir="rtl"] body {
@@ -14,6 +15,35 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: #f1f5f9;
+}
+
+/* ---------- Protruding Brand Logo in Header ---------- */
+.logo-float-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 2px solid #00B7EB;
+  box-shadow: 0 6px 14px rgba(0, 183, 235, 0.25);
+  margin-top: -10px;
+  margin-bottom: -4px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+#brandHomeBtn:hover .logo-float-wrap {
+  transform: translateY(-2px);
+}
+
+.logo-float-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Dark Mode Base ---------- */
 html.dark body {
   background-color: #0f172a;
@@ -24,12 +54,11 @@ html.dark .bg-white {
   background-color: #1e293b !important;
 }
 
-html.dark .bg-gray-50 {
-  background-color: #0f172a !important;
-}
-
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-gray-50,
 html.dark .bg-gray-100 {
-  background-color: #1e293b !important;
+  background-color: #0f172a !important;
 }
 
 html.dark .text-gray-800,
@@ -38,7 +67,8 @@ html.dark .text-gray-900 {
 }
 
 html.dark .text-gray-600,
-html.dark .text-gray-500 {
+html.dark .text-gray-500,
+html.dark .text-gray-700 {
   color: #94a3b8 !important;
 }
 
@@ -53,26 +83,14 @@ html.dark header {
   border-bottom: 1px solid #334155;
 }
 
-html.dark .bg-primary-50 {
-  background-color: rgba(37, 99, 235, 0.15) !important;
-}
-
-html.dark .bg-amber-50 {
-  background-color: rgba(245, 158, 11, 0.15) !important;
-}
-
-html.dark .bg-green-50 {
-  background-color: rgba(34, 197, 94, 0.15) !important;
-}
-
 html.dark footer {
   background-color: #020617 !important;
 }
 
-/* ---------- Smart Floating Shadow Cards (No Blur / No Glow) ---------- */
+/* ---------- Smart Floating Shadow Cards ---------- */
 .glass-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   will-change: transform, box-shadow;
@@ -85,43 +103,36 @@ html.dark .glass-card {
 }
 
 .product-card:hover {
-  transform: translateY(-5px);
-  border-color: #93c5fd;
-  box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(37, 99, 235, 0.12);
+  transform: translateY(-4px);
+  border-color: #00B7EB;
+  box-shadow: 0 12px 22px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(0, 183, 235, 0.2);
 }
 
 html.dark .product-card:hover {
-  transform: translateY(-5px);
-  border-color: #3b82f6;
-  box-shadow: 0 16px 28px -6px rgba(2, 6, 23, 0.65), 0 4px 12px -4px rgba(59, 130, 246, 0.2);
+  transform: translateY(-4px);
+  border-color: #00B7EB;
+  box-shadow: 0 14px 26px -6px rgba(2, 6, 23, 0.65), 0 4px 12px -4px rgba(0, 183, 235, 0.25);
 }
 
 .product-card.is-selected {
-  transform: translateY(-5px);
-  border-color: #2563eb !important;
-  background-color: #eff6ff !important;
-  box-shadow: 0 16px 28px -6px rgba(37, 99, 235, 0.22), 0 6px 12px -4px rgba(15, 23, 42, 0.1);
+  transform: translateY(-4px);
+  border-color: #00B7EB !important;
+  background-color: #e0f7fe !important;
+  box-shadow: 0 14px 24px -6px rgba(0, 183, 235, 0.25);
 }
 
 html.dark .product-card.is-selected {
-  transform: translateY(-5px);
-  border-color: #3b82f6 !important;
-  background-color: #172554 !important;
-  box-shadow: 0 16px 30px -6px rgba(2, 6, 23, 0.75), 0 6px 14px -4px rgba(59, 130, 246, 0.28);
+  background-color: #0c3547 !important;
 }
 
-.product-card.is-selected .order-product-btn {
-  background-color: #16a34a !important;
-}
-
-/* ---------- Square Product Images (Balanced & Non-Stretching) ---------- */
+/* ---------- Square Product Images ---------- */
 .img-glow-container {
   position: relative;
   overflow: hidden;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 260px;
-  background-color: #f8fafc;
+  max-height: 220px;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,24 +145,19 @@ html.dark .img-glow-container {
 .product-img {
   width: 100%;
   height: 100% !important;
-  max-height: 260px;
+  max-height: 220px;
   object-fit: contain !important;
-  background-color: #f8fafc;
-  padding: 10px;
-}
-
-html.dark .product-img {
-  background-color: #0f172a;
+  padding: 8px;
 }
 
 .product-square-frame {
   aspect-ratio: 1 / 1;
   width: 100%;
-  max-width: 320px;
-  max-height: 320px;
+  max-width: 360px;
+  max-height: 360px;
   margin: 0 auto;
-  background-color: #f8fafc;
-  padding: 12px;
+  background-color: #ffffff;
+  padding: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -161,11 +167,11 @@ html.dark .product-square-frame {
   background-color: #0f172a;
 }
 
-/* ---------- Filter Buttons ---------- */
+/* ---------- Filter Buttons (#00B7EB Active) ---------- */
 .filter-btn {
-  background-color: #f3f4f6;
-  color: #4b5563;
-  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
 }
 
 html.dark .filter-btn {
@@ -175,25 +181,22 @@ html.dark .filter-btn {
 }
 
 .filter-btn:hover {
-  background-color: #e5e7eb;
-}
-
-html.dark .filter-btn:hover {
-  background-color: #334155;
+  border-color: #00B7EB;
+  color: #00B7EB;
 }
 
 .filter-btn.active {
-  background-color: #2563eb;
+  background-color: #00B7EB;
   color: #ffffff;
-  border-color: #2563eb;
+  border-color: #00B7EB;
 }
 
 /* ---------- Badges ---------- */
 .badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
   border-radius: 9999px;
 }
 
@@ -208,44 +211,21 @@ html.dark .filter-btn:hover {
 }
 
 .badge-acc {
-  background-color: #dbeafe;
-  color: #1e40af;
+  background-color: #e0f7fe;
+  color: #007ca3;
 }
 
-html.dark .badge-new {
-  background-color: #14532d;
-  color: #86efac;
-}
-
-html.dark .badge-sale {
-  background-color: #78350f;
-  color: #fcd34d;
-}
-
-html.dark .badge-acc {
-  background-color: #1e3a8a;
-  color: #93c5fd;
-}
-
-/* ---------- Modal & Delivery ---------- */
-#productModal {
-  background-color: rgba(0, 0, 0, 0.55);
-}
-
-html.dark #productModal .bg-white {
-  background-color: #1e293b !important;
-}
-
+/* ---------- Delivery Option Highlight ---------- */
 .delivery-option:has(input:checked) {
-  border-color: #2563eb;
-  background-color: #eff6ff;
-  color: #1d4ed8;
+  border-color: #00B7EB;
+  background-color: #e0f7fe;
+  color: #007ca3;
 }
 
 html.dark .delivery-option:has(input:checked) {
-  border-color: #3b82f6;
-  background-color: #172554;
-  color: #93c5fd;
+  border-color: #00B7EB;
+  background-color: #0c3547;
+  color: #7dd3fc;
 }
 
 /* ---------- Form & Scrollbar ---------- */
@@ -257,22 +237,17 @@ html.dark textarea {
   color: #e2e8f0 !important;
 }
 
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: #64748b !important;
-}
-
 .btn-loading {
   opacity: 0.7;
   pointer-events: none;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f1f5f9;
 }
 
 html.dark ::-webkit-scrollbar-track {
@@ -284,10 +259,6 @@ html.dark ::-webkit-scrollbar-track {
   border-radius: 4px;
 }
 
-html.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
-}
-
 /* ---------- Banner Carousel ---------- */
 #bannerCarousel {
   direction: ltr;
@@ -295,6 +266,7 @@ html.dark ::-webkit-scrollbar-thumb {
 
 .carousel-track {
   height: 100%;
+  touch-action: pan-y;
 }
 
 .carousel-slide {
@@ -302,9 +274,6 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 .carousel-dot.active {
-  background-color: #ffffff !important;
-}
-
-.top-delivery-bar {
-  font-size: 0.875rem;
+  background-color: #00B7EB !important;
+  transform: scale(1.25);
 }
