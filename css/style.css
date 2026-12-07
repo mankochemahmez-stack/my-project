@@ -17,7 +17,7 @@ html {
 /* ---------- Dark Mode Base ---------- */
 html.dark body {
   background-color: #0f172a;
-  color: #e2e8f0;
+  color: #a1b5cf;
 }
 
 html.dark .bg-white {
@@ -34,7 +34,7 @@ html.dark .bg-gray-100 {
 
 html.dark .text-gray-800,
 html.dark .text-gray-900 {
-  color: #e2e8f0 !important;
+  color: #a1b5cf !important;
 }
 
 html.dark .text-gray-600,
