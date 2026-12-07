@@ -1,270 +1,159 @@
-// ======================================================
-//  STEEL Tools - ملف المنتجات (جاهز للنسخ)
-// ======================================================
-// 
-//  كيف تستخدمه:
-//  1. انسخ كل محتوى هذا الملف
-//  2. افتح ملف js/products-data.js في مجلد الموقع عندك
-//  3. احذف كل شيء والصق هذا المحتوى مكانه
-//  4. احفظ الملف ثم حدّث الصفحة (F5)
-//
-// ======================================================
+// ============================================
+// SSTEEL Tools - Products Data (Matched to images/products/)
+// ============================================
 
 const products = [
   {
     id: 1,
     category: "drill",
-    image: "images/products/2.jpg",
     price: 7900,
+    oldPrice: 9500,
+    image: "images/products/1.jpg",
     names: {
       ar: "مثقاب دقاق لاسلكي 21V مع بطاريتين",
-      fr: "Perceuse à percussion 21V 2 batteries",
-      en: "Cordless Hammer Drill 21V 2 Batteries"
+      fr: "Perceuse à percussion sans fil 21V + 2 batteries",
+      en: "21V Cordless Impact Drill with 2 Batteries"
     },
     descs: {
       ar: "مثقاب دقاق قوي مع بطاريتين وشاحن وصندوق أدوات كامل.",
-      fr: "Perceuse puissante avec 2 batteries, chargeur et coffret complet.",
-      en: "Powerful hammer drill with 2 batteries, charger and full case."
+      fr: "Perceuse puissante avec deux batteries, chargeur et coffret complet.",
+      en: "Powerful impact drill with dual batteries, charger, and full case."
     }
   },
   {
     id: 2,
     category: "drill",
-    image: "images/products/3.jpg",
     price: 8900,
+    oldPrice: 10800,
+    image: "images/products/3.jpg",
     names: {
       ar: "مثقاب فيسوز احترافي 21V مع ملحقات",
-      fr: "Perceuse-visseuse pro 21V avec accessoires",
-      en: "Professional Drill-Driver 21V with Accessories"
+      fr: "Perceuse visseuse professionnelle 21V avec accessoires",
+      en: "21V Professional Drill Driver with Accessories"
     },
     descs: {
-      ar: "مثقاب فيسوز متعدد الاستخدامات مع طقم لقم وملحقات كاملة.",
-      fr: "Perceuse-visseuse polyvalente avec jeu de mèches et accessoires.",
-      en: "Versatile drill-driver with full bit set and accessories."
+      ar: "مثقاب فيسوز متعدد الاستخدامات مع طقم لقم وملحقات عملية.",
+      fr: "Perceuse polyvalente livrée avec coffret d'embouts et accessoires.",
+      en: "Versatile drill driver supplied with drill bits and practical accessories."
     }
   },
   {
     id: 3,
     category: "drill",
-    image: "images/products/7.jpg",
     price: 6500,
+    oldPrice: 7900,
+    image: "images/products/2.jpg",
     names: {
       ar: "طقم مثقاب كامل في صندوق",
-      fr: "Coffret perceuse complet",
-      en: "Complete Drill Kit in Case"
+      fr: "Coffret perceuse complet en mallette",
+      en: "Complete Drill Kit in Carrying Case"
     },
     descs: {
       ar: "طقم مثقاب لاسلكي كامل مع ملحقات متعددة في صندوق صلب.",
-      fr: "Coffret complet de perceuse sans fil avec nombreux accessoires.",
-      en: "Complete cordless drill kit with multiple accessories in hard case."
+      fr: "Kit de perçage sans fil complet avec accessoires dans mallette rigide.",
+      en: "Complete cordless drill kit with accessories in a rigid case."
     }
   },
   {
     id: 4,
     category: "drill",
-    image: "images/products/8.jpg",
-    price: 7200,
+    price: 9800,
+    oldPrice: 11800,
+    image: "images/products/Ssteel cirtameca Caisse a outils Avec Perceuse à percussion + 2 batteries 21 V 2 Ah  + Chargeur Fast +75 Outils sans fil, 21V 2Ah, 21PD-26A.jpg",
     names: {
-      ar: "مثقاب لاسلكي 21V أزرق احترافي",
-      fr: "Perceuse sans fil 21V professionnelle",
-      en: "Professional Cordless Drill 21V"
+      ar: "حقيبة أدوات متكاملة مع مثقاب دقاق 21V + 75 قطعة",
+      fr: "Caisse à outils avec perceuse à percussion 21V + 75 outils",
+      en: "Tool Box with 21V Impact Drill + 75 Pieces"
     },
     descs: {
-      ar: "مثقاب لاسلكي قوي بتصميم مريح وإضاءة LED مدمجة.",
-      fr: "Perceuse sans fil puissante avec design ergonomique et LED intégrée.",
-      en: "Powerful cordless drill with ergonomic design and built-in LED."
+      ar: "حقيبة احترافية تضم مثقاب دقاق مع بطاريتين 21V وشاحن سريع و75 أداة.",
+      fr: "Mallette professionnelle avec perceuse 21V, 2 batteries, chargeur rapide et 75 outils.",
+      en: "Professional case with 21V drill, 2 batteries, fast charger and 75 tools."
     }
   },
   {
     id: 5,
-    category: "drill",
+    category: "saw",
+    price: 9400,
+    oldPrice: 11200,
     image: "images/products/10.jpg",
-    price: 9800,
     names: {
-      ar: "مثقاب دقاق 36V مع بطاريتين",
-      fr: "Perceuse à percussion 36V 2 batteries",
-      en: "Hammer Drill 36V with 2 Batteries"
+      ar: "منشار سلسلة كهربائي محمول مع بطاريتين",
+      fr: "Tronçonneuse électrique portable + 2 batteries",
+      en: "Portable Electric Chainsaw with 2 Batteries"
     },
     descs: {
-      ar: "مثقاب دقاق عالي الطاقة 36V مثالي للأعمال الشاقة.",
-      fr: "Perceuse à percussion haute puissance 36V idéale pour travaux lourds.",
-      en: "High-power 36V hammer drill ideal for heavy-duty work."
+      ar: "منشار عملي لقطع الأخشاب والأغصان بسرعة عالية وسهولة تحكم.",
+      fr: "Scie pratique pour la coupe du bois avec prise en main facile.",
+      en: "Practical saw for wood and branch cutting with easy handling."
     }
   },
   {
     id: 6,
-    category: "drill",
-    image: "images/products/12 - Copie.jpg",
-    price: 8500,
+    category: "saw",
+    price: 11500,
+    oldPrice: 13800,
+    image: "images/products/TRONÇONNEUSE A CHAÎNE ÉLECTROPORTATIF PROFESSIONNELLE 12, 2 BATTERIES LITHIUM 21 V 4AH.jpg",
     names: {
-      ar: "مثقاب فيسوز 21V مع طقم كامل",
-      fr: "Perceuse-visseuse 21V coffret complet",
-      en: "Drill-Driver 21V Full Kit"
+      ar: "منشار سلسلة احترافي 12 بوصة مع بطاريتين 21V 4Ah",
+      fr: "Tronçonneuse à chaîne professionnelle 12\" + 2 batteries 21V 4Ah",
+      en: "12-Inch Professional Chainsaw + 2x 21V 4Ah Batteries"
     },
     descs: {
-      ar: "طقم متكامل يحتوي مثقاب وملحقات عديدة في علبة منظمة.",
-      fr: "Kit complet contenant perceuse et nombreux accessoires dans un coffret.",
-      en: "Complete kit with drill and many accessories in organized case."
+      ar: "منشار سلسلة قوي ببطاريتين عاليتي السعة 4Ah للعمل الشاق والمستمر.",
+      fr: "Tronçonneuse puissante avec deux batteries haute capacité 4Ah.",
+      en: "Heavy-duty chainsaw with dual high-capacity 4Ah lithium batteries."
     }
   },
   {
     id: 7,
-    category: "drill",
-    image: "images/products/18.jpg",
-    price: 6900,
+    category: "accessory",
+    price: 8500,
+    oldPrice: 10200,
+    image: "images/products/Ssteel cirtameca  Niveau laser portable 16 lignes 4D avec 2 batteries, faisceau vert, nivellement automatique.jpg",
     names: {
-      ar: "مثقاب لاسلكي مدمج 21V",
-      fr: "Perceuse compacte sans fil 21V",
-      en: "Compact Cordless Drill 21V"
+      ar: "ميزان ليزر 16 خط 4D أخضر مع بطاريتين",
+      fr: "Niveau laser portable 16 lignes 4D faisceau vert + 2 batteries",
+      en: "16-Line 4D Green Laser Level with 2 Batteries"
     },
     descs: {
-      ar: "مثقاب خفيف ومدمج مثالي للاستخدام اليومي والأماكن الضيقة.",
-      fr: "Perceuse légère et compacte idéale pour usage quotidien.",
-      en: "Lightweight compact drill ideal for everyday use and tight spaces."
+      ar: "ميزان ليزر 16 خط 4D ذاتي التسوية بشعاع أخضر واضح وبطاريتين.",
+      fr: "Niveau laser 16 lignes 4D à nivellement automatique et faisceau vert.",
+      en: "Self-leveling 16-line 4D green beam laser level with 2 batteries."
     }
   },
   {
     id: 8,
-    category: "drill",
-    image: "images/products/21.jpg",
-    price: 9200,
+    category: "accessory",
+    price: 7600,
+    oldPrice: 9200,
+    image: "images/products/Ssteel cirtameca  VIBREUR ÉLECTROPORTATIF VENTOUSE PORTE CARRELAGES A VITESSE VARIABLE 21V 2AH.jpg",
     names: {
-      ar: "مثقاب دقاق احترافي مع ملحقات",
-      fr: "Perceuse à percussion pro avec accessoires",
-      en: "Professional Hammer Drill with Accessories"
+      ar: "هزاز ورافعة بلاط كهربائية 21V بسرعات متغيرة",
+      fr: "Vibreur ventouse porte-carrelages à vitesse variable 21V 2Ah",
+      en: "21V Variable Speed Tile Vibration Suction Cup"
     },
     descs: {
-      ar: "مثقاب دقاق قوي مع مجموعة كبيرة من اللقم والملحقات.",
-      fr: "Perceuse à percussion puissante avec grand jeu de mèches.",
-      en: "Powerful hammer drill with large set of bits and accessories."
+      ar: "جهاز تركيب واهتزاز البلاط بشفط قوي وسرعة قابلة للتعديل 21V.",
+      fr: "Ventouse vibrante pour carrelage à vitesse variable 21V 2Ah.",
+      en: "Electric tile suction vibrator with variable speed control 21V."
     }
   },
   {
     id: 9,
-    category: "drill",
-    image: "images/products/21RS-2.jpg",
-    price: 7800,
-    names: {
-      ar: "مثقاب فيسوز 21V موديل RS",
-      fr: "Perceuse-visseuse 21V modèle RS",
-      en: "Drill-Driver 21V RS Model"
-    },
-    descs: {
-      ar: "موديل RS عملي مع بطاريتين وشاحن سريع.",
-      fr: "Modèle RS pratique avec 2 batteries et chargeur rapide.",
-      en: "Practical RS model with 2 batteries and fast charger."
-    }
-  },
-  {
-    id: 10,
-    category: "drill",
-    image: "images/products/21RS-4.jpg",
-    price: 8100,
-    names: {
-      ar: "مثقاب فيسوز 21V مع صندوق",
-      fr: "Perceuse-visseuse 21V avec coffret",
-      en: "Drill-Driver 21V with Case"
-    },
-    descs: {
-      ar: "مثقاب مع صندوق صلب وملحقات أساسية.",
-      fr: "Perceuse avec coffret rigide et accessoires de base.",
-      en: "Drill with hard case and essential accessories."
-    }
-  },
-  {
-    id: 11,
-    category: "drill",
-    image: "images/products/24.jpg",
-    price: 10500,
-    names: {
-      ar: "مثقاب دقاق عالي الأداء 21V",
-      fr: "Perceuse à percussion haute performance 21V",
-      en: "High Performance Hammer Drill 21V"
-    },
-    descs: {
-      ar: "أداء عالي مع عزم دوران قوي ومناسب للأعمال المهنية.",
-      fr: "Haute performance avec couple élevé, adaptée aux travaux pro.",
-      en: "High performance with strong torque, suitable for professional work."
-    }
-  },
-  {
-    id: 12,
-    category: "drill",
-    image: "images/products/HM-1.jpg",
-    price: 11500,
-    names: {
-      ar: "مثقاب دقاق SDS احترافي",
-      fr: "Perceuse à percussion SDS professionnelle",
-      en: "Professional SDS Hammer Drill"
-    },
-    descs: {
-      ar: "مثقاب SDS للأعمال الشاقة في الخرسانة والطوب.",
-      fr: "Perceuse SDS pour travaux lourds dans le béton et la brique.",
-      en: "SDS drill for heavy work in concrete and brick."
-    }
-  },
-  {
-    id: 13,
-    category: "drill",
-    image: "images/products/1.jpg",
-    price: 7500,
-    names: {
-      ar: "مثقاب لاسلكي أساسي 21V",
-      fr: "Perceuse sans fil basique 21V",
-      en: "Basic Cordless Drill 21V"
-    },
-    descs: {
-      ar: "مثقاب عملي بسعر مناسب للاستخدام المنزلي.",
-      fr: "Perceuse pratique à prix abordable pour usage domestique.",
-      en: "Practical affordable drill for home use."
-    }
-  },
-  {
-    id: 14,
-    category: "saw",
-    image: "images/products/TRONÇONNEUSE A CHAÎNE ÉLECTROPORTATIF PROFESSIONN....jpg",
-    price: 12500,
-    names: {
-      ar: "منشار سلسلة لاسلكي احترافي",
-      fr: "Tronçonneuse à chaîne sans fil professionnelle",
-      en: "Professional Cordless Chainsaw"
-    },
-    descs: {
-      ar: "منشار سلسلة قوي لقطع الخشب وأعمال الحديقة.",
-      fr: "Tronçonneuse puissante pour découpe de bois et jardin.",
-      en: "Powerful chainsaw for wood cutting and garden work."
-    }
-  },
-  {
-    id: 15,
     category: "accessory",
-    image: "images/products/Ssteel.jpg",
-    price: 3500,
+    price: 4800,
+    oldPrice: 5800,
+    image: "images/products/24.jpg",
     names: {
-      ar: "منتجات STEEL Tools متنوعة",
-      fr: "Produits STEEL Tools variés",
-      en: "STEEL Tools Brand Products"
+      ar: "طقم لوازم وملحقات أدوات متكامل",
+      fr: "Coffret complet d'accessoires d'outillage",
+      en: "Complete Power Tools Accessories Kit"
     },
     descs: {
-      ar: "مجموعة متنوعة من أدوات STEEL Tools عالية الجودة.",
-      fr: "Gamme variée d'outils STEEL Tools de haute qualité.",
-      en: "Wide range of high-quality STEEL Tools products."
-    }
-  },
-  {
-    id: 16,
-    category: "drill",
-    image: "images/products/perceuses-electriques.jpg",
-    price: 6800,
-    names: {
-      ar: "مجموعة مثاقب كهربائية",
-      fr: "Ensemble de perceuses électriques",
-      en: "Electric Drills Collection"
-    },
-    descs: {
-      ar: "مجموعة من المثاقب الكهربائية بمواصفات مختلفة.",
-      fr: "Ensemble de perceuses électriques de différentes spécifications.",
-      en: "Collection of electric drills with different specifications."
+      ar: "مجموعة لقم وقطع غيار وملحقات عملية متوافقة مع الأدوات الكهربائية.",
+      fr: "Ensemble d'embouts et accessoires compatibles avec vos outils.",
+      en: "Set of bits and accessories compatible with your power tools."
     }
   }
 ];
