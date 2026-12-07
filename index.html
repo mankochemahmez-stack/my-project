@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="images/icons/favicon.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="images/logo/steel-logo.jpg">
-  <title>STEEL Tools | متجر المثاقب والمناشير الكهربائية</title>
+  <title>SSTEEL Tools | متجر المثاقب والمناشير الكهربائية</title>
   <meta name="description" content="متجر متخصص في بيع المثاقب الكهربائية والمناشير ولواحقها - طلب مباشر سريع">
   
   <!-- Tailwind CSS -->
@@ -25,17 +25,17 @@
         extend: {
           colors: {
             primary: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#1e3a8a',
+              50: '#e0f7fe',
+              100: '#b8edfc',
+              500: '#00B7EB',
+              600: '#00B7EB',
+              700: '#0099c7',
+              800: '#007ca3',
+              900: '#005f7d',
             },
             accent: {
-              500: '#f59e0b',
-              600: '#d97706',
+              500: '#10b981',
+              600: '#059669',
             }
           },
           fontFamily: {
@@ -47,57 +47,66 @@
     }
   </script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
-  <!-- Top Delivery Bar -->
-  <div class="bg-gradient-to-r from-red-600 to-orange-500 text-white text-center py-2 px-4 text-sm font-semibold">
+<body class="bg-slate-100 text-gray-800 font-sans">
+  <!-- Top Delivery Bar (Eye-catching Light Green) -->
+  <div class="top-delivery-bar bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500 text-white text-center py-1.5 px-3 text-xs sm:text-sm font-bold shadow-sm">
     <span data-i18n="deliveryBar">⚡ التوصيل خلال 48 ساعة فقط | توصيل سريع وآمن إلى باب منزلك</span>
   </div>
 
-  <!-- Header -->
-  <header class="bg-white shadow-md sticky top-0 z-50">
-    <div class="container mx-auto px-4 py-3">
-      <div class="flex items-center justify-between">
-        <!-- Brand (No Left Dark Mode Toggle, No Wrench Icon) -->
-        <div class="flex items-center gap-3">
-          <a href="tel:+213699229208" class="hidden sm:flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <!-- Compact Header with Protruding Brand Logo -->
+  <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+    <div class="container mx-auto px-3 sm:px-4 py-2">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Logo Button (Protruding Logo + SSTEEL Tools) -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-start group focus:outline-none" title="الصفحة الرئيسية">
+            <div class="logo-float-wrap">
+              <!-- مسار صورة اللوقو: غيّر src هنا إذا أردت مساراً آخر -->
+              <img id="siteLogoImg" src="images/logo/steel-logo.jpg" alt="SSTEEL Tools Logo"
+                   onerror="this.src='images/icons/favicon.jpg'">
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight text-gray-900">
+                <span class="text-red-600">S</span><span class="text-[#00B7EB]">STEEL</span> <span class="text-gray-800 dark:text-white">Tools</span>
+              </h1>
+              <p class="text-[11px] text-gray-500 leading-none" data-i18n="tagline">متجر الأدوات الكهربائية</p>
+            </div>
+          </button>
+
+          <a href="tel:+213699229208" class="hidden lg:flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
             <span data-i18n="callUs">اتصل بنا</span>
           </a>
-
-          <div>
-            <h1 class="text-xl font-bold text-primary-800" data-i18n="siteName">STEEL Tools</h1>
-            <p class="text-xs text-gray-500" data-i18n="tagline">متجر الأدوات الكهربائية</p>
-          </div>
         </div>
 
         <!-- Navigation Desktop -->
-        <nav class="hidden md:flex items-center gap-6">
-          <a href="#home" class="nav-link font-medium hover:text-primary-600 transition" data-i18n="navHome">الرئيسية</a>
-          <a href="#products" class="nav-link font-medium hover:text-primary-600 transition" data-i18n="navProducts">المنتجات</a>
-          <a href="#about" class="nav-link font-medium hover:text-primary-600 transition" data-i18n="navAbout">من نحن</a>
-          <a href="#order" class="nav-link font-medium hover:text-primary-600 transition" data-i18n="navOrder">اطلب الآن</a>
+        <nav class="hidden md:flex items-center gap-5 text-sm">
+          <a href="#home" class="nav-link font-semibold hover:text-[#00B7EB] transition" data-i18n="navHome">الرئيسية</a>
+          <a href="#products" class="nav-link font-semibold hover:text-[#00B7EB] transition" data-i18n="navProducts">المنتجات</a>
+          <a href="#about" class="nav-link font-semibold hover:text-[#00B7EB] transition" data-i18n="navAbout">من نحن</a>
+          <a href="#order" class="nav-link font-semibold hover:text-[#00B7EB] transition" data-i18n="navOrder">اطلب الآن</a>
         </nav>
 
         <!-- Language Switcher + Dark Mode + Mobile Menu -->
-        <div class="flex items-center gap-3">
-          <button id="darkModeBtn" class="p-2 rounded-lg bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600 transition" title="Dark Mode">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="flex items-center gap-2">
+          <button id="darkModeBtn" class="p-1.5 rounded-lg bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600 transition" title="Dark Mode">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
 
           <div class="relative">
-            <select id="langSwitcher" class="appearance-none bg-gray-100 border border-gray-300 rounded-lg px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
+            <select id="langSwitcher" class="appearance-none bg-gray-100 border border-gray-300 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#00B7EB] cursor-pointer">
               <option value="ar">العربية</option>
               <option value="fr">Français</option>
               <option value="en">English</option>
             </select>
           </div>
           
-          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button id="mobileMenuBtn" class="md:hidden p-1.5 rounded-lg hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -105,434 +114,212 @@
       </div>
 
       <!-- Mobile Navigation -->
-      <nav id="mobileNav" class="hidden md:hidden mt-3 pb-2 border-t pt-3">
-        <div class="flex flex-col gap-2">
-          <a href="#home" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-primary-50" data-i18n="navHome">الرئيسية</a>
-          <a href="#products" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-primary-50" data-i18n="navProducts">المنتجات</a>
-          <a href="#about" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-primary-50" data-i18n="navAbout">من نحن</a>
-          <a href="#order" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-primary-50" data-i18n="navOrder">اطلب الآن</a>
+      <nav id="mobileNav" class="hidden md:hidden mt-2 pb-1.5 border-t pt-2">
+        <div class="flex flex-col gap-1 text-sm">
+          <a href="#home" class="mobile-nav-link py-1.5 px-3 rounded-lg hover:bg-sky-50" data-i18n="navHome">الرئيسية</a>
+          <a href="#products" class="mobile-nav-link py-1.5 px-3 rounded-lg hover:bg-sky-50" data-i18n="navProducts">المنتجات</a>
+          <a href="#about" class="mobile-nav-link py-1.5 px-3 rounded-lg hover:bg-sky-50" data-i18n="navAbout">من نحن</a>
+          <a href="#order" class="mobile-nav-link py-1.5 px-3 rounded-lg hover:bg-sky-50" data-i18n="navOrder">اطلب الآن</a>
         </div>
       </nav>
     </div>
   </header>
 
-  <!-- Banner Carousel -->
-  <div id="bannerCarousel" class="relative w-full h-48 md:h-64 lg:h-80 overflow-hidden bg-gray-900">
-    <div class="carousel-track flex transition-transform duration-700 ease-in-out h-full">
-      <div class="carousel-slide min-w-full h-full relative">
-        <img src="images/products/3.jpg" alt="Banner 1" class="w-full h-full object-cover opacity-80">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center">
-          <div class="container mx-auto px-6 md:px-12">
-            <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">🔥 الأكثر مبيعاً</span>
-            <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-2">مثاقب احترافية بأفضل الأسعار</h2>
-            <p class="text-gray-200 text-sm md:text-base">توصيل سريع خلال 48 ساعة</p>
+  <!-- ==================== MAIN STORE VIEW ==================== -->
+  <main id="mainStoreView">
+    <!-- Compact Interactive Banner Carousel (Translated + Swipe & Arrows) -->
+    <div id="bannerCarousel" class="relative w-full h-36 sm:h-44 md:h-52 overflow-hidden bg-gray-900 select-none">
+      <div class="carousel-track flex transition-transform duration-500 ease-out h-full">
+        <!-- Slide 1 -->
+        <div class="carousel-slide min-w-full h-full relative">
+          <img src="images/products/3.jpg" alt="Banner 1" class="w-full h-full object-cover opacity-75">
+          <div class="carousel-overlay absolute inset-0 bg-gradient-to-l from-black/75 via-black/40 to-transparent flex items-center">
+            <div class="container mx-auto px-5 md:px-10">
+              <span class="inline-block bg-red-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5" data-i18n="slide1Badge">🔥 الأكثر مبيعاً</span>
+              <h2 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white mb-1" data-i18n="slide1Title">مثاقب احترافية بأفضل الأسعار</h2>
+              <p class="text-gray-200 text-xs sm:text-sm" data-i18n="slide1Desc">توصيل سريع خلال 48 ساعة لجميع الولايات</p>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-slide min-w-full h-full relative">
+          <img src="images/products/10.jpg" alt="Banner 2" class="w-full h-full object-cover opacity-75">
+          <div class="carousel-overlay absolute inset-0 bg-gradient-to-l from-black/75 via-black/40 to-transparent flex items-center">
+            <div class="container mx-auto px-5 md:px-10">
+              <span class="inline-block bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5" data-i18n="slide2Badge">⚡ عرض خاص</span>
+              <h2 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white mb-1" data-i18n="slide2Title">مناشير ومثاقب لاسلكية قوية</h2>
+              <p class="text-gray-200 text-xs sm:text-sm" data-i18n="slide2Desc">بطاريات ليثيوم مزدوجة وضمان حقيقي</p>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-slide min-w-full h-full relative">
+          <img src="images/products/24.jpg" alt="Banner 3" class="w-full h-full object-cover opacity-75">
+          <div class="carousel-overlay absolute inset-0 bg-gradient-to-l from-black/75 via-black/40 to-transparent flex items-center">
+            <div class="container mx-auto px-5 md:px-10">
+              <span class="inline-block bg-[#00B7EB] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5" data-i18n="slide3Badge">✅ تخفيضات حصرية</span>
+              <h2 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white mb-1" data-i18n="slide3Title">طقم كامل مع جميع الملحقات</h2>
+              <p class="text-gray-200 text-xs sm:text-sm" data-i18n="slide3Desc">كل ما تحتاجه في حقيبة واحدة</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="carousel-slide min-w-full h-full relative">
-        <img src="images/products/10.jpg" alt="Banner 2" class="w-full h-full object-cover opacity-80">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center">
-          <div class="container mx-auto px-6 md:px-12">
-            <span class="inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">⚡ عرض خاص</span>
-            <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-2">مناشير ومثاقب لاسلكية</h2>
-            <p class="text-gray-200 text-sm md:text-base">جودة عالية وضمان حقيقي</p>
-          </div>
-        </div>
-      </div>
-      <div class="carousel-slide min-w-full h-full relative">
-        <img src="images/products/24.jpg" alt="Banner 3" class="w-full h-full object-cover opacity-80">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center">
-          <div class="container mx-auto px-6 md:px-12">
-            <span class="inline-block bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">✅ جديد</span>
-            <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-2">طقم كامل مع الملحقات</h2>
-            <p class="text-gray-200 text-sm md:text-base">كل ما تحتاجه في صندوق واحد</p>
-          </div>
-        </div>
+
+      <!-- Manual Prev / Next Controls -->
+      <button type="button" id="carouselPrev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white p-1.5 rounded-full transition z-10" aria-label="السابق">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" id="carouselNext" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white p-1.5 rounded-full transition z-10" aria-label="التالي">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Dots -->
+      <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        <button type="button" class="carousel-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition" data-slide="0"></button>
+        <button type="button" class="carousel-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition" data-slide="1"></button>
+        <button type="button" class="carousel-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition" data-slide="2"></button>
       </div>
     </div>
-    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-      <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition" data-slide="0"></button>
-      <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition" data-slide="1"></button>
-      <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition" data-slide="2"></button>
-    </div>
-  </div>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 text-white overflow-hidden">
-    <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
-      <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-block bg-white/10 px-4 py-1.5 rounded-full text-sm mb-6 border border-white/20">
-          <span data-i18n="heroBadge">أدوات احترافية بأسعار منافسة</span>
-        </div>
-        
-        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight" data-i18n="heroTitle">
-          مرحباً بكم في متجر STEEL Tools
-        </h2>
-        
-        <p class="text-lg md:text-xl text-blue-100 mb-8 leading-relaxed" data-i18n="heroDesc">
-          نوفر لكم أفضل المثاقب الكهربائية والمناشير ولواحقها بجودة عالية وأسعار مناسبة. اطلب الآن واستلم إشعاراً فورياً!
-        </p>
-        
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#products" class="bg-accent-500 hover:bg-accent-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition" data-i18n="btnProducts">
-            تصفح المنتجات
-          </a>
-          <a href="#order" class="bg-white text-primary-800 hover:bg-gray-100 font-bold px-8 py-3.5 rounded-xl shadow-lg transition" data-i18n="btnOrder">
-            اطلب مباشرة
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="py-12 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="flex items-start gap-4 p-5 rounded-2xl bg-primary-50 border border-primary-100">
-          <div class="bg-primary-600 text-white p-3 rounded-xl shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+    <!-- Compact Hero Section (#00B7EB Cyan Theme) -->
+    <section id="home" class="bg-gradient-to-br from-[#008bb3] via-[#00B7EB] to-[#007394] text-white">
+      <div class="container mx-auto px-4 py-5 sm:py-7">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-block bg-white/15 px-3 py-0.5 rounded-full text-xs mb-2 border border-white/25">
+            <span data-i18n="heroBadge">أدوات احترافية بأسعار منافسة</span>
           </div>
-          <div>
-            <h3 class="font-bold text-lg mb-1" data-i18n="feat1Title">طلب فوري</h3>
-            <p class="text-gray-600 text-sm" data-i18n="feat1Desc">اطلب عبر النموذج واحصل على تأكيد فوري</p>
-          </div>
-        </div>
-        
-        <div class="flex items-start gap-4 p-5 rounded-2xl bg-amber-50 border border-amber-100">
-          <div class="bg-accent-500 text-white p-3 rounded-xl shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-bold text-lg mb-1" data-i18n="feat2Title">جودة مضمونة</h3>
-            <p class="text-gray-600 text-sm" data-i18n="feat2Desc">منتجات أصلية بضمان حقيقي</p>
-          </div>
-        </div>
-        
-        <div class="flex items-start gap-4 p-5 rounded-2xl bg-green-50 border border-green-100">
-          <div class="bg-green-600 text-white p-3 rounded-xl shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-bold text-lg mb-1" data-i18n="feat3Title">تواصل سريع</h3>
-            <p class="text-gray-600 text-sm" data-i18n="feat3Desc">نتواصل معك عبر الهاتف فور الطلب</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products Section -->
-  <section id="products" class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3" data-i18n="productsTitle">منتجاتنا المميزة</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto" data-i18n="productsDesc">اختر من مجموعة واسعة من المثاقب والمناشير الكهربائية ولواحقها عالية الجودة</p>
-      </div>
-
-      <!-- Category Filter -->
-      <div class="flex flex-wrap justify-center gap-3 mb-10">
-        <button class="filter-btn active px-5 py-2 rounded-full font-medium transition" data-filter="all" data-i18n="filterAll">الكل</button>
-        <button class="filter-btn px-5 py-2 rounded-full font-medium transition" data-filter="drill" data-i18n="filterDrill">مثاقب</button>
-        <button class="filter-btn px-5 py-2 rounded-full font-medium transition" data-filter="saw" data-i18n="filterSaw">مناشير</button>
-        <button class="filter-btn px-5 py-2 rounded-full font-medium transition" data-filter="accessory" data-i18n="filterAcc">لواحق</button>
-      </div>
-
-      <!-- Products Grid -->
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Products injected by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 class="text-3xl font-bold text-gray-900 mb-4" data-i18n="aboutTitle">من نحن؟</h2>
-          <p class="text-gray-600 mb-4 leading-relaxed" data-i18n="aboutP1">
-            نحن متجر متخصص في بيع الأدوات الكهربائية الاحترافية، وخاصة المثاقب والمناشير ولواحقها. نسعى لتوفير أفضل المنتجات بأسعار مناسبة مع خدمة عملاء ممتازة.
-          </p>
-          <p class="text-gray-600 mb-6 leading-relaxed" data-i18n="aboutP2">
-            طلبك يصلنا مباشرة، ونتواصل معك فوراً عبر رقم هاتفك لتأكيد الطلب وترتيب التسليم.
+          
+          <h2 class="text-xl sm:text-3xl font-extrabold mb-2 leading-tight">
+            <span data-i18n="heroTitlePrefix">مرحباً بكم في متجر</span> <span class="text-red-600 bg-white px-1.5 rounded">S</span><span>STEEL Tools</span>
+          </h2>
+          
+          <p class="text-xs sm:text-sm text-white/95 mb-4 max-w-xl mx-auto leading-relaxed" data-i18n="heroDesc">
+            نوفر لكم أفضل المثاقب الكهربائية والمناشير ولواحقها بجودة عالية وأسعار مخفّضة. اطلب الآن!
           </p>
           
-          <div class="flex flex-wrap gap-4">
-            <div class="bg-primary-50 px-4 py-3 rounded-xl">
-              <div class="text-2xl font-bold text-primary-700">500+</div>
-              <div class="text-sm text-gray-600" data-i18n="statProducts">منتج متوفر</div>
-            </div>
-            <div class="bg-amber-50 px-4 py-3 rounded-xl">
-              <div class="text-2xl font-bold text-amber-600">2000+</div>
-              <div class="text-sm text-gray-600" data-i18n="statClients">عميل راضٍ</div>
-            </div>
-            <div class="bg-green-50 px-4 py-3 rounded-xl">
-              <div class="text-2xl font-bold text-green-600">24/7</div>
-              <div class="text-sm text-gray-600" data-i18n="statSupport">دعم فني</div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="relative">
-          <div class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl p-8 text-white shadow-xl">
-            <h3 class="text-2xl font-bold mb-4" data-i18n="welcomeTitle">مرحباً بك في عائلتنا!</h3>
-            <p class="text-blue-100 mb-6" data-i18n="welcomeText">
-              سواء كنت محترفاً أو هاوياً، ستجد لدينا الأدوات التي تحتاجها لإنجاز مشاريعك بأعلى جودة.
-            </p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-2">
-                <svg class="h-5 w-5 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                <span data-i18n="welcome1">منتجات أصلية 100%</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-5 w-5 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                <span data-i18n="welcome2">أسعار تنافسية</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-5 w-5 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                <span data-i18n="welcome3">خدمة ما بعد البيع</span>
-              </li>
-            </ul>
+          <div class="flex flex-row gap-2.5 justify-center">
+            <a href="#products" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-xl shadow transition" data-i18n="btnProducts">
+              تصفح المنتجات
+            </a>
+            <a href="#order" class="bg-white text-[#007ca3] hover:bg-gray-100 text-xs sm:text-sm font-bold px-5 py-2 rounded-xl shadow transition" data-i18n="btnOrder">
+              اطلب مباشرة
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Order Form Section -->
-  <section id="order" class="py-16 bg-gradient-to-br from-primary-50 to-blue-50">
-    <div class="container mx-auto px-4">
-      <div class="max-w-2xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3" data-i18n="orderTitle">اطلب الآن مباشرة</h2>
-          <p class="text-gray-600" data-i18n="orderDesc">املأ النموذج وسنتواصل معك فوراً عبر الهاتف لتأكيد طلبك</p>
+    <!-- Products Section -->
+    <section id="products" class="py-8 sm:py-12 bg-slate-100">
+      <div class="container mx-auto px-3 sm:px-4">
+        <div class="text-center mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1.5" data-i18n="productsTitle">منتجاتنا المميزة</h2>
+          <p class="text-gray-600 text-xs sm:text-sm max-w-2xl mx-auto" data-i18n="productsDesc">اضغط على أي منتج لعرض صوره ومواصفاته الكاملة والطلب مباشرة</p>
         </div>
 
-        <form id="orderForm" class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-gray-100">
-          <input type="hidden" name="_subject" value="طلب جديد من موقع STEEL Tools">
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelName">الاسم الكامل *</label>
-              <input type="text" name="name" id="customerName" required
-                     class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition"
-                     placeholder="أدخل اسمك الكامل">
-            </div>
-            
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelPhone">رقم الهاتف *</label>
-              <input type="tel" name="phone" id="customerPhone" required
-                     class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition"
-                     placeholder="05xxxxxxxx">
-            </div>
-          </div>
-
-          <div class="mb-5">
-            <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelProduct">المنتج المطلوب *</label>
-            <select name="product" id="productSelect" required
-                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition bg-white">
-              <option value="" data-i18n="selectProduct">اختر المنتج</option>
-            </select>
-          </div>
-
-          <!-- Wilaya & Commune (58 Algerian Wilayas) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelWilaya">الولاية *</label>
-              <select name="wilaya" id="wilayaSelect" required
-                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition bg-white">
-                <option value="" data-i18n="selectWilaya">اختر الولاية</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelCommune">البلدية *</label>
-              <select name="commune" id="communeSelect" required
-                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition bg-white">
-                <option value="" data-i18n="selectCommune">اختر البلدية</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Delivery Type (Home / Office) & Quantity -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelDeliveryType">نوع التوصيل *</label>
-              <div class="grid grid-cols-2 gap-3">
-                <label class="delivery-option flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-gray-300 cursor-pointer text-sm font-semibold transition">
-                  <input type="radio" name="deliveryType" value="home" checked class="accent-primary-600">
-                  <span data-i18n="deliveryHome">للمنزل</span>
-                </label>
-                <label class="delivery-option flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-gray-300 cursor-pointer text-sm font-semibold transition">
-                  <input type="radio" name="deliveryType" value="office" class="accent-primary-600">
-                  <span data-i18n="deliveryOffice">للمكتب (Stop Desk)</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelQty">الكمية</label>
-              <input type="number" name="quantity" id="quantity" min="1" value="1"
-                     class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
-            </div>
-          </div>
-
-          <div class="mb-6">
-            <label class="block text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelNotes">ملاحظات إضافية / العنوان التفصيلي</label>
-            <textarea name="notes" id="notes" rows="3"
-                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition resize-none"
-                      placeholder="الحي، الشارع، أو أي تفاصيل إضافية..."></textarea>
-          </div>
-
-          <button type="submit" id="submitBtn"
-                  class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        <!-- Category Filter with Minimalist SVG Icons -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-7">
+          <button class="filter-btn active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-filter="all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
             </svg>
-            <span data-i18n="btnSubmit">إرسال الطلب</span>
+            <span data-i18n="filterAll">الكل</span>
           </button>
 
-          <p class="text-center text-sm text-gray-500 mt-4" data-i18n="formNote">
-            * الحقول المطلوبة. سنتصل بك خلال دقائق لتأكيد الطلب.
-          </p>
-        </form>
+          <button class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-filter="drill">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 7h4a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-4l-2 5H8l2-5H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h8z"/><path d="M20 10.5h3"/>
+            </svg>
+            <span data-i18n="filterDrill">مثاقب</span>
+          </button>
 
-        <!-- Success Message -->
-        <div id="successMessage" class="hidden mt-6 bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
-          <div class="text-4xl mb-3">✅</div>
-          <h3 class="text-xl font-bold text-green-800 mb-2" data-i18n="successTitle">تم إرسال طلبك بنجاح!</h3>
-          <p class="text-green-700" data-i18n="successDesc">سنتواصل معك قريباً عبر رقم الهاتف الذي أدخلته لتأكيد التفاصيل.</p>
+          <button class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-filter="saw">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1"/>
+            </svg>
+            <span data-i18n="filterSaw">مناشير</span>
+          </button>
+
+          <button class="filter-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-filter="accessory">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11v5M9.5 13.5h5"/>
+            </svg>
+            <span data-i18n="filterAcc">لواحق</span>
+          </button>
+        </div>
+
+        <!-- Products Grid (2 columns on mobile!) -->
+        <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          <!-- Products injected by JS -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Advice / Call Me Section -->
-  <section class="py-12 bg-gradient-to-br from-slate-800 to-slate-900 text-white">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-8">
-          <h2 class="text-2xl md:text-3xl font-bold mb-2" data-i18n="adviceTitle">محتاج نصيحة قبل ما تطلب؟</h2>
-          <p class="text-slate-300" data-i18n="adviceDesc">اترك رقمك وسنتصل بك للمساعدة في طلبك – بدون التزام</p>
-        </div>
-
-        <form id="adviceForm" class="bg-white/10 rounded-2xl p-6 border border-white/10">
-          <div class="flex flex-col sm:flex-row gap-4 mb-4">
-            <div class="flex-1">
-              <input type="tel" id="advicePhone" required
-                     class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                     placeholder="رقم الهاتف">
+    <!-- Features -->
+    <section class="py-10 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-sky-50 border border-sky-100">
+            <div class="bg-[#00B7EB] text-white p-2.5 rounded-xl shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
             </div>
-            <button type="submit"
-                    class="bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-3 rounded-xl transition flex items-center justify-center gap-2 shrink-0">
+            <div>
+              <h3 class="font-bold text-base mb-0.5" data-i18n="feat1Title">طلب فوري</h3>
+              <p class="text-gray-600 text-xs" data-i18n="feat1Desc">اطلب عبر النموذج واحصل على تأكيد فوري</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <div class="bg-emerald-500 text-white p-2.5 rounded-xl shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-base mb-0.5" data-i18n="feat2Title">جودة مضمونة</h3>
+              <p class="text-gray-600 text-xs" data-i18n="feat2Desc">منتجات أصلية بضمان حقيقي</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-cyan-50 border border-cyan-100">
+            <div class="bg-[#0099c7] text-white p-2.5 rounded-xl shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span data-i18n="callMe">كلمني</span>
-            </button>
-          </div>
-          <div>
-            <textarea id="adviceNotes" rows="2"
-                      class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-                      placeholder="ملاحظات إضافية (اختياري)..."></textarea>
-          </div>
-        </form>
-
-        <div id="adviceSuccess" class="hidden mt-4 text-center bg-green-600/20 border border-green-500/30 rounded-xl p-4">
-          <p class="text-green-300 font-semibold">✅ تم استلام طلبك! سنتصل بك قريباً.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer (No Wrench Icon) -->
-  <footer class="bg-gray-900 text-gray-300 py-12">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-        <div>
-          <div class="flex items-center gap-2 mb-4">
-            <span class="text-white font-bold text-lg">STEEL Tools</span>
-          </div>
-          <p class="text-sm text-gray-400" data-i18n="footerDesc">
-            متجرك الموثوق للأدوات الكهربائية الاحترافية. مثاقب، مناشير، ولواحق بجودة عالية.
-          </p>
-        </div>
-        
-        <div>
-          <h4 class="text-white font-semibold mb-4" data-i18n="footerLinks">روابط سريعة</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#home" class="hover:text-white transition" data-i18n="navHome">الرئيسية</a></li>
-            <li><a href="#products" class="hover:text-white transition" data-i18n="navProducts">المنتجات</a></li>
-            <li><a href="#order" class="hover:text-white transition" data-i18n="navOrder">اطلب الآن</a></li>
-          </ul>
-        </div>
-        
-        <div>
-          <h4 class="text-white font-semibold mb-4" data-i18n="footerContact">تواصل معنا</h4>
-          <ul class="space-y-2 text-sm">
-            <li class="flex items-center gap-2">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              <span>+213 699 229 208</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <span>orders@steeltools.dz</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
-        <p>&copy; 2026 STEEL Tools. <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Product Details Modal (Square Image + Full Specifications) -->
-  <div id="productModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-200 dark:border-slate-700">
-      <div class="p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-4">
-          <span id="modalCategoryBadge" class="badge badge-new"></span>
-          <button id="closeModal" class="bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 p-2 rounded-full transition" aria-label="إغلاق">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <!-- Square Image Frame -->
-          <div class="product-square-frame rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700">
-            <img id="modalImage" src="" alt="" class="w-full h-full object-contain">
-          </div>
-
-          <!-- Product Info & Detailed Specs -->
-          <div>
-            <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold mb-2"></h3>
-            <p id="modalPrice" class="text-primary-600 font-extrabold text-2xl mb-3"></p>
-            <p id="modalDesc" class="text-gray-600 text-sm leading-relaxed mb-4"></p>
-
-            <div class="bg-gray-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-gray-200 dark:border-slate-700 mb-5">
-              <h4 id="modalSpecsTitle" class="font-bold text-sm mb-3 text-gray-800 dark:text-gray-200">معلومات ومواصفات المنتج</h4>
-              <ul id="modalSpecsList" class="space-y-2 text-sm text-gray-600 dark:text-gray-300"></ul>
             </div>
-
-            <button id="modalOrderBtn" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3.5 rounded-xl transition">
-              <span data-i18n="btnOrderThis">اطلب هذا المنتج</span>
-            </button>
+            <div>
+              <h3 class="font-bold text-base mb-0.5" data-i18n="feat3Title">تواصل سريع</h3>
+              <p class="text-gray-600 text-xs" data-i18n="feat3Desc">نتواصل معك عبر الهاتف فور الطلب</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <script src="js/products-data.js"></script>
-  <script src="js/script.js"></script>
-</body>
-</html>
+    <!-- About Section -->
+    <section id="about" class="py-12 bg-slate-100">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3" data-i18n="aboutTitle">من نحن؟</h2>
+            <p class="text-gray-600 text-sm mb-3 leading-relaxed" data-i18n="aboutP1">
+              نحن متجر متخصص في بيع الأدوات الكهربائية الاحترافية، وخاصة المثاقب والمناشير ولواحقها. نسعى لتوفير أفضل المنتجات بأسعار مناسبة مع خدمة عملاء ممتازة.
+            </p>
+            <p class="text-gray-600 text-sm mb-5 leading-relaxed" data-i18n="aboutP2">
+              طلبك يصلنا مباشرة، ونتواصل معك فوراً عبر رقم هاتفك لتأكيد الطلب وترتيب التسليم.
+            </p>
+            
+            <div class="flex flex-wrap gap-3">
+              <div class="bg-white px-4 py-2.5 rounded-xl border border-gray-200">
+                <div class="text-xl font-bold text-[#00B7EB]">500+</div>
+                <div class="text-xs text-gray-600" data-i18n="statProducts">منتج متوفر</div>
+              </div>
+              <div class="bg-white px-4 py-2.5 rounded-xl border border-gray-200">
+                <div class="text-xl font-bold text-emerald-600">2000+</div>
+                <div class="text-xs text-gray-600" data-i18n="statClients">عميل راضٍ</div>
+              </div>
+              <div class="bg-white px-4 py-2.5 rounded-xl border border-gray-200">
+                <div class="text-xl font-bold text-[#0099c7]">24/7</div>
+                
