@@ -1,5 +1,5 @@
 // ============================================
-// SSTEEL Tools - Complete Store Script
+// STEEL Tools - Multi-language Store Script (Version 1 Base)
 // ============================================
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaejydrb';
@@ -11,7 +11,7 @@ const algeriaWilayas = {
   "03 - الأغواط": ["الأغواط", "آفلو", "قصر الحيران", "بن ناصر بن شهرة", "سيدي مخلوف", "حاسي الرمل", "عين ماضي", "تاجموت", "القلتة", "بريدة"],
   "04 - أم البواقي": ["أم البواقي", "عين البيضاء", "عين مليلة", "عين كرشة", "مسكيانة", "فكيرينة", "سوق نعمان", "قصر الصباحي", "الرحية", "الضلعة"],
   "05 - باتنة": ["باتنة", "بريكة", "أريس", "مروانة", "عين التوتة", "نقاوس", "تازولت", "رأس العيون", "معافة", "سريانة", "الشمرة", "ثنية العابد"],
-  "06 - بجاية": ["بجاية", "أقبو", "صدوق", "تازملت", "خراطة", "سيدي عيش", "أميزور", "إغيل علي", "أوقاس", "تالة حمزة", "بارباشا"],
+  "06 - بجاية": ["بجاية", "أقبو", "صدوق", "تازmalt", "خراطة", "سيدي عيش", "أميزور", "إغيل علي", "أوقاس", "تالة حمزة", "بارباشا"],
   "07 - بسكرة": ["بسكرة", "سيدي عقبة", "طولقة", "أولاد جلال", "سيدي خالد", "زريبة الوادي", "القنطرة", "مشونش", "لشانة", "فوغالة"],
   "08 - بشار": ["بشار", "العبادلة", "القنادسة", "بني ونيف", "لحمر", "تاغيت", "إقلي", "مشرع هواري بومدين", "بني عباس", "كرزاز"],
   "09 - البليدة": ["البليدة", "بوفاريك", "الأربعاء", "موزاية", "بني تامو", "بوقرة", "وادي العلايق", "الشريعة", "العفرون", "بني مراد"],
@@ -54,7 +54,7 @@ const algeriaWilayas = {
   "46 - عين تموشنت": ["عين تموشنت", "بني صاف", "حمام بوحجر", "العامرية", "ولهاصة الغرابة", "تارقة", "أغلال", "المالح"],
   "47 - غرداية": ["غرداية", "متليلي", "بريان", "القرارة", "العطف", "المنيعة", "حاسي الفحل", "سبسب", "ضاية بن ضحوة"],
   "48 - غليزان": ["غليزان", "وادي رهيو", "مازونة", "الحمادنة", "يلل", "عمي موسى", "زمورة", "منداس", "سيدي خطاب", "جديوية"],
-  "49 - تيميمون": ["تيميمون", "أولاد السعيد", "شروين", "تينركوك", "أوقروت", "قصر قدور"],
+  "49 - المنيعة": ["المنيعة", "حاسي القارة", "حاسي الفحل"],
   "50 - برج باجي مختار": ["برج باجي مختار", "تيمياوين"],
   "51 - أولاد جلال": ["أولاد جلال", "سيدي خالد", "الدوسن", "راس الميعاد", "البسباس", "الشعيبة"],
   "52 - بني عباس": ["بني عباس", "إقلي", "كرزاز", "تامترت", "بني يخلف", "الواتة", "أولاد خضير"],
@@ -63,29 +63,39 @@ const algeriaWilayas = {
   "55 - تقرت": ["تقرت", "تماسين", "المقارين", "الطيبات", "البرمة", "المنقر", "نزلة", "سيدي سليمان"],
   "56 - جانت": ["جانت", "برج الحواس"],
   "57 - المغير": ["المغير", "جامعة", "أم الطيور", "سيدي عمران", "سيدي خليل", "سطيل"],
-  "58 - المنيعة": ["المنيعة", "حاسي القارة", "حاسي الفحل"]
+  "58 - المنيعة (الجنوب)": ["المنيعة", "حاسي القارة"]
 };
 
-// ---------- Full Translations (Arabic Default) ----------
+// ---------- Translations ----------
 const translations = {
   ar: {
+    siteName: "STEEL Tools",
     tagline: "متجر الأدوات الكهربائية",
+    banner1Badge: "🔥 الأكثر مبيعاً",
+    banner1Title: "مثاقب احترافية بأفضل الأسعار",
+    banner1Desc: "توصيل سريع خلال 48 ساعة",
+    banner2Badge: "⚡ عرض خاص",
+    banner2Title: "مناشير ومثاقب لاسلكية",
+    banner2Desc: "جودة عالية وضمان حقيقي",
+    banner3Badge: "✅ جديد",
+    banner3Title: "طقم كامل مع الملحقات",
+    banner3Desc: "كل ما تحتاجه في صندوق واحد",
+    summarySubtotal: "مجموع المنتجات",
+    summaryDelivery: "التوصيل",
+    summaryTotal: "الإجمالي",
+    deliveryFeeNote: "تُحدَّد رسوم التوصيل عند تأكيد الطلب حسب الولاية وطريقة التوصيل.",
+    back: "رجوع",
+    detailSpecsTitle: "معلومات ومواصفات المنتج",
+    detailOrder: "اطلب الآن",
+    detailDeliveryNote: "السعر المعروض لا يشمل التوصيل؛ تُحدَّد رسومه عند تأكيد الطلب.",
+    relatedTitle: "منتجات قد تعجبك",
     navHome: "الرئيسية",
     navProducts: "المنتجات",
     navAbout: "من نحن",
     navOrder: "اطلب الآن",
-    slide1Badge: "🔥 الأكثر مبيعاً",
-    slide1Title: "مثاقب احترافية بأفضل الأسعار",
-    slide1Desc: "توصيل سريع خلال 48 ساعة لجميع الولايات",
-    slide2Badge: "⚡ عرض خاص",
-    slide2Title: "مناشير ومثاقب لاسلكية قوية",
-    slide2Desc: "بطاريات ليثيوم مزدوجة وضمان حقيقي",
-    slide3Badge: "✅ تخفيضات حصرية",
-    slide3Title: "طقم كامل مع جميع الملحقات",
-    slide3Desc: "كل ما تحتاجه في حقيبة واحدة",
     heroBadge: "أدوات احترافية بأسعار منافسة",
-    heroTitlePrefix: "مرحباً بكم في متجر",
-    heroDesc: "نوفر لكم أفضل المثاقب الكهربائية والمناشير ولواحقها بجودة عالية وأسعار مخفّضة. اطلب الآن!",
+    heroTitle: "مرحباً بكم في متجر STEEL Tools",
+    heroDesc: "نوفر لكم أفضل المثاقب الكهربائية والمناشير ولواحقها بجودة عالية وأسعار مناسبة. اطلب الآن واستلم إشعاراً فورياً!",
     btnProducts: "تصفح المنتجات",
     btnOrder: "اطلب مباشرة",
     feat1Title: "طلب فوري",
@@ -95,7 +105,7 @@ const translations = {
     feat3Title: "تواصل سريع",
     feat3Desc: "نتواصل معك عبر الهاتف فور الطلب",
     productsTitle: "منتجاتنا المميزة",
-    productsDesc: "اضغط على أي منتج لعرض صوره ومواصفاته الكاملة والطلب مباشرة",
+    productsDesc: "اختر من مجموعة واسعة من المثاقب والمناشير الكهربائية ولواحقها عالية الجودة",
     filterAll: "الكل",
     filterDrill: "مثاقب",
     filterSaw: "مناشير",
@@ -109,8 +119,8 @@ const translations = {
     welcomeTitle: "مرحباً بك في عائلتنا!",
     welcomeText: "سواء كنت محترفاً أو هاوياً، ستجد لدينا الأدوات التي تحتاجها لإنجاز مشاريعك بأعلى جودة.",
     welcome1: "منتجات أصلية 100%",
-    welcome2: "أسعار تنافسية وتخفيضات حقيقية",
-    welcome3: "خدمة ما بعد البيع وتوصيل سريع",
+    welcome2: "أسعار تنافسية",
+    welcome3: "خدمة ما بعد البيع",
     orderTitle: "اطلب الآن مباشرة",
     orderDesc: "املأ النموذج وسنتواصل معك فوراً عبر الهاتف لتأكيد طلبك",
     labelName: "الاسم الكامل *",
@@ -123,77 +133,82 @@ const translations = {
     selectCommune: "اختر البلدية",
     labelDeliveryType: "نوع التوصيل *",
     deliveryHome: "للمنزل",
-    deliveryOffice: "للمكتب",
+    deliveryOffice: "للمكتب (Stop Desk)",
     labelQty: "الكمية",
-    totalLabel: "السعر الكلي:",
-    plusDelivery: "+ التوصيل",
-    labelNotes: "ملاحظات إضافية / العنوان",
-    btnConfirmOrder: "تأكيد الطلب",
+    labelNotes: "ملاحظات إضافية / العنوان التفصيلي",
+    btnSubmit: "تأكيد الطلب",
+    formNote: "* الحقول المطلوبة. سنتصل بك خلال دقائق لتأكيد الطلب.",
     successTitle: "تم إرسال طلبك بنجاح!",
     successDesc: "سنتواصل معك قريباً عبر رقم الهاتف الذي أدخلته لتأكيد التفاصيل.",
     footerDesc: "متجرك الموثوق للأدوات الكهربائية الاحترافية. مثاقب، مناشير، ولواحق بجودة عالية.",
     footerLinks: "روابط سريعة",
     footerContact: "تواصل معنا",
     footerRights: "جميع الحقوق محفوظة.",
+    btnOrderThis: "اطلب هذا المنتج",
     currency: "د.ج",
-    viewDetails: "اطلب / التفاصيل",
+    addToOrder: "أضف للطلب",
+    selectedProduct: "✓ محدَّد",
     deliveryBar: "⚡ التوصيل خلال 48 ساعة فقط | توصيل سريع وآمن إلى باب منزلك",
     callUs: "اتصل بنا",
     adviceTitle: "محتاج نصيحة قبل ما تطلب؟",
     adviceDesc: "اترك رقمك وسنتصل بك للمساعدة في طلبك – بدون التزام",
-    callMe: "كلمني",
-    btnBack: "رجوع للمتجر",
-    specsTitle: "معلومات ومواصفات المنتج",
-    quickOrderHere: "اطلب هذا المنتج الآن",
-    suggestedProducts: "منتجات مقترحة قد تعجبك",
-    viewAllProducts: "عرض كل المنتجات",
-    discountLabel: "تخفيض"
+    callMe: "كلمني"
   },
   fr: {
+    siteName: "STEEL Tools",
     tagline: "Boutique d'outils électriques",
+    banner1Badge: "🔥 Meilleures ventes",
+    banner1Title: "Perceuses professionnelles aux meilleurs prix",
+    banner1Desc: "Livraison rapide sous 48 heures",
+    banner2Badge: "⚡ Offre spéciale",
+    banner2Title: "Scies et perceuses sans fil",
+    banner2Desc: "Haute qualité et vraie garantie",
+    banner3Badge: "✅ Nouveau",
+    banner3Title: "Kit complet avec accessoires",
+    banner3Desc: "Tout ce qu'il vous faut dans une seule mallette",
+    summarySubtotal: "Sous-total des produits",
+    summaryDelivery: "Livraison",
+    summaryTotal: "Total",
+    deliveryFeeNote: "Les frais de livraison seront confirmés selon la wilaya et le mode de livraison.",
+    back: "Retour",
+    detailSpecsTitle: "Informations et caractéristiques",
+    detailOrder: "Commander",
+    detailDeliveryNote: "Le prix affiché n'inclut pas la livraison ; les frais seront confirmés lors de la commande.",
+    relatedTitle: "Vous pourriez aussi aimer",
     navHome: "Accueil",
     navProducts: "Produits",
     navAbout: "À propos",
     navOrder: "Commander",
-    slide1Badge: "🔥 Meilleures ventes",
-    slide1Title: "Perceuses professionnelles aux meilleurs prix",
-    slide1Desc: "Livraison rapide sous 48h dans 58 wilayas",
-    slide2Badge: "⚡ Offre spéciale",
-    slide2Title: "Scies et perceuses sans fil puissantes",
-    slide2Desc: "Double batterie lithium et vraie garantie",
-    slide3Badge: "✅ Remises exclusives",
-    slide3Title: "Coffret complet avec tous les accessoires",
-    slide3Desc: "Tout ce dont vous avez besoin dans une valise",
     heroBadge: "Outils professionnels à prix compétitifs",
-    heroTitlePrefix: "Bienvenue chez",
-    heroDesc: "Les meilleures perceuses électriques, scies et accessoires à prix réduits. Commandez maintenant !",
+    heroTitle: "Bienvenue chez STEEL Tools",
+    heroDesc: "Nous vous proposons les meilleures perceuses électriques, scies et accessoires de haute qualité à des prix abordables. Commandez maintenant et recevez une notification immédiate !",
     btnProducts: "Voir les produits",
-    btnOrder: "Commander",
+    btnOrder: "Commander directement",
     feat1Title: "Commande instantanée",
-    feat1Desc: "Commandez via le formulaire avec confirmation rapide",
+    feat1Desc: "Commandez via le formulaire et obtenez une confirmation immédiate",
     feat2Title: "Qualité garantie",
     feat2Desc: "Produits originaux avec vraie garantie",
     feat3Title: "Contact rapide",
-    feat3Desc: "Nous vous appelons dès réception de la commande",
+    feat3Desc: "Nous vous contactons par téléphone dès la commande",
     productsTitle: "Nos produits vedettes",
-    productsDesc: "Cliquez sur un produit pour voir ses détails complets et commander",
+    productsDesc: "Choisissez parmi une large gamme de perceuses, scies électriques et accessoires de haute qualité",
     filterAll: "Tous",
     filterDrill: "Perceuses",
     filterSaw: "Scies",
     filterAcc: "Accessoires",
     aboutTitle: "Qui sommes-nous ?",
-    aboutP1: "Boutique spécialisée dans la vente d'outils électriques professionnels : perceuses, scies et accessoires.",
-    aboutP2: "Votre commande nous parvient directement et nous vous appelons immédiatement pour confirmer.",
+    aboutP1: "Nous sommes une boutique spécialisée dans la vente d'outils électriques professionnels, notamment des perceuses, scies et leurs accessoires.",
+    aboutP2: "Votre commande nous parvient directement et nous vous contactons immédiatement par téléphone pour confirmer et organiser la livraison.",
     statProducts: "Produits disponibles",
     statClients: "Clients satisfaits",
     statSupport: "Support technique",
     welcomeTitle: "Bienvenue dans notre famille !",
-    welcomeText: "Professionnel ou amateur, trouvez les outils idéaux pour vos projets.",
+    welcomeText: "Que vous soyez professionnel ou amateur, vous trouverez chez nous les outils dont vous avez besoin.",
     welcome1: "Produits 100% originaux",
-    welcome2: "Prix réduits et compétitifs",
-    welcome3: "Service après-vente rapide",
+    welcome2: "Prix compétitifs",
+    welcome3: "Service après-vente",
     orderTitle: "Commandez maintenant",
-    orderDesc: "Remplissez le formulaire et nous vous appellerons rapidement",
+    orderDesc: "Remplissez le formulaire et nous vous contacterons immédiatement par téléphone",
     labelName: "Nom complet *",
     labelPhone: "Numéro de téléphone *",
     labelProduct: "Produit souhaité *",
@@ -204,77 +219,82 @@ const translations = {
     selectCommune: "Choisir la commune",
     labelDeliveryType: "Type de livraison *",
     deliveryHome: "À domicile",
-    deliveryOffice: "Au bureau",
+    deliveryOffice: "Au bureau (Stop Desk)",
     labelQty: "Quantité",
-    totalLabel: "Prix total :",
-    plusDelivery: "+ Livraison",
-    labelNotes: "Notes supplémentaires / Adresse",
-    btnConfirmOrder: "Confirmer la commande",
+    labelNotes: "Notes supplémentaires / Adresse détaillée",
+    btnSubmit: "Confirmer la commande",
+    formNote: "* Champs obligatoires. Nous vous appellerons dans quelques minutes.",
     successTitle: "Commande envoyée avec succès !",
-    successDesc: "Nous vous contacterons très vite par téléphone.",
+    successDesc: "Nous vous contacterons bientôt au numéro que vous avez fourni.",
     footerDesc: "Votre boutique de confiance pour les outils électriques professionnels.",
     footerLinks: "Liens rapides",
     footerContact: "Contactez-nous",
     footerRights: "Tous droits réservés.",
+    btnOrderThis: "Commander ce produit",
     currency: "DZD",
-    viewDetails: "Commander / Détails",
-    deliveryBar: "⚡ Livraison sous 48h seulement | Livraison rapide à votre porte",
+    addToOrder: "Ajouter à la commande",
+    selectedProduct: "✓ Sélectionné",
+    deliveryBar: "⚡ Livraison sous 48h seulement | Livraison rapide et sécurisée",
     callUs: "Appelez-nous",
-    adviceTitle: "Besoin d'un conseil ?",
-    adviceDesc: "Laissez votre numéro, nous vous appelons – sans engagement",
-    callMe: "Appelez-moi",
-    btnBack: "Retour à la boutique",
-    specsTitle: "Informations et caractéristiques",
-    quickOrderHere: "Commander ce produit",
-    suggestedProducts: "Produits suggérés",
-    viewAllProducts: "Voir tous les produits",
-    discountLabel: "Remise"
+    adviceTitle: "Besoin d'un conseil avant de commander ?",
+    adviceDesc: "Laissez votre numéro, nous vous appellerons pour vous aider – sans engagement",
+    callMe: "Appelez-moi"
   },
   en: {
+    siteName: "STEEL Tools",
     tagline: "Electric Power Tools Store",
+    banner1Badge: "🔥 Best sellers",
+    banner1Title: "Professional drills at great prices",
+    banner1Desc: "Fast delivery within 48 hours",
+    banner2Badge: "⚡ Special offer",
+    banner2Title: "Cordless saws and drills",
+    banner2Desc: "High quality and real warranty",
+    banner3Badge: "✅ New",
+    banner3Title: "Complete kit with accessories",
+    banner3Desc: "Everything you need in one case",
+    summarySubtotal: "Products subtotal",
+    summaryDelivery: "Delivery",
+    summaryTotal: "Total",
+    deliveryFeeNote: "Delivery fees are confirmed according to the wilaya and delivery method.",
+    back: "Back",
+    detailSpecsTitle: "Product information and specifications",
+    detailOrder: "Order now",
+    detailDeliveryNote: "The displayed price excludes delivery; the fee will be confirmed when ordering.",
+    relatedTitle: "You may also like",
     navHome: "Home",
     navProducts: "Products",
     navAbout: "About Us",
     navOrder: "Order Now",
-    slide1Badge: "🔥 Best Sellers",
-    slide1Title: "Professional Drills at Best Prices",
-    slide1Desc: "Fast delivery within 48h across 58 wilayas",
-    slide2Badge: "⚡ Special Offer",
-    slide2Title: "Powerful Cordless Saws & Drills",
-    slide2Desc: "Dual lithium batteries and real warranty",
-    slide3Badge: "✅ Exclusive Discounts",
-    slide3Title: "Complete Kit with Full Accessories",
-    slide3Desc: "Everything you need in one heavy-duty case",
     heroBadge: "Professional tools at competitive prices",
-    heroTitlePrefix: "Welcome to",
-    heroDesc: "We offer high-quality electric drills, saws and accessories at discounted prices. Order now!",
+    heroTitle: "Welcome to STEEL Tools",
+    heroDesc: "We offer the best electric drills, saws and accessories with high quality and fair prices. Order now and get instant notification!",
     btnProducts: "Browse Products",
-    btnOrder: "Order Now",
+    btnOrder: "Order Directly",
     feat1Title: "Instant Order",
-    feat1Desc: "Order via form and get immediate confirmation",
+    feat1Desc: "Order via the form and get immediate confirmation",
     feat2Title: "Guaranteed Quality",
     feat2Desc: "Original products with real warranty",
     feat3Title: "Fast Contact",
-    feat3Desc: "We call you immediately after your order",
+    feat3Desc: "We contact you by phone right after the order",
     productsTitle: "Featured Products",
-    productsDesc: "Click any product to view full specifications and order directly",
+    productsDesc: "Choose from a wide range of high-quality electric drills, saws and accessories",
     filterAll: "All",
     filterDrill: "Drills",
     filterSaw: "Saws",
     filterAcc: "Accessories",
     aboutTitle: "About Us",
-    aboutP1: "We specialize in professional electric power tools: drills, saws and accessories.",
-    aboutP2: "Your order reaches us directly and we call you immediately to confirm delivery.",
+    aboutP1: "We are a store specialized in selling professional electric tools, especially drills, saws and their accessories.",
+    aboutP2: "Your order reaches us directly, and we contact you immediately via your phone number.",
     statProducts: "Products available",
     statClients: "Happy clients",
     statSupport: "Tech support",
     welcomeTitle: "Welcome to our family!",
-    welcomeText: "Whether pro or DIYer, find the exact tools you need.",
+    welcomeText: "Whether you are a professional or a hobbyist, you will find the tools you need.",
     welcome1: "100% Original products",
-    welcome2: "Competitive discounted prices",
-    welcome3: "Fast after-sales support",
+    welcome2: "Competitive prices",
+    welcome3: "After-sales service",
     orderTitle: "Order Now Directly",
-    orderDesc: "Fill out the form and we will call you immediately",
+    orderDesc: "Fill out the form and we will contact you immediately by phone",
     labelName: "Full Name *",
     labelPhone: "Phone Number *",
     labelProduct: "Desired Product *",
@@ -284,79 +304,44 @@ const translations = {
     labelCommune: "Commune *",
     selectCommune: "Select Commune",
     labelDeliveryType: "Delivery Type *",
-    deliveryHome: "Home",
-    deliveryOffice: "Office",
+    deliveryHome: "Home Delivery",
+    deliveryOffice: "Office / Stop Desk",
     labelQty: "Quantity",
-    totalLabel: "Total Price:",
-    plusDelivery: "+ Delivery",
-    labelNotes: "Additional notes / Address",
-    btnConfirmOrder: "Confirm Order",
+    labelNotes: "Additional notes / Detailed address",
+    btnSubmit: "Confirm Order",
+    formNote: "* Required fields. We will call you within minutes.",
     successTitle: "Your order was sent successfully!",
-    successDesc: "We will contact you shortly via phone.",
-    footerDesc: "Your trusted store for professional electric power tools.",
+    successDesc: "We will contact you soon via the phone number you entered.",
+    footerDesc: "Your trusted store for professional electric tools.",
     footerLinks: "Quick Links",
     footerContact: "Contact Us",
     footerRights: "All rights reserved.",
+    btnOrderThis: "Order this product",
     currency: "DZD",
-    viewDetails: "Order / Details",
+    addToOrder: "Add to Order",
+    selectedProduct: "✓ Selected",
     deliveryBar: "⚡ Delivery within 48 hours only | Fast & safe delivery to your door",
     callUs: "Call Us",
     adviceTitle: "Need advice before ordering?",
-    adviceDesc: "Leave your number and we will call you – no commitment",
-    callMe: "Call Me",
-    btnBack: "Back to Store",
-    specsTitle: "Product Information & Specs",
-    quickOrderHere: "Order This Product Now",
-    suggestedProducts: "Suggested Products",
-    viewAllProducts: "View All Products",
-    discountLabel: "OFF"
+    adviceDesc: "Leave your number and we will call you to help with your order – no commitment",
+    callMe: "Call Me"
   }
 };
 
-// ---------- State (Always defaults to Arabic on entry) ----------
-let currentLang = 'ar';
+// ---------- State ----------
+let currentLang = localStorage.getItem('preferredLang') || 'ar';
 let currentFilter = 'all';
 let selectedProductId = null;
-let activePageProductId = null;
+let activeDetailProductId = null;
+let detailGalleryImages = [];
+let carouselDirection = 1;
 let isDarkMode = localStorage.getItem('darkMode') === 'true';
 
 // ---------- DOM Elements ----------
 const langSwitcher = document.getElementById('langSwitcher');
 const productsGrid = document.getElementById('productsGrid');
-const suggestedProductsGrid = document.getElementById('suggestedProductsGrid');
 const productSelect = document.getElementById('productSelect');
 const wilayaSelect = document.getElementById('wilayaSelect');
 const communeSelect = document.getElementById('communeSelect');
 const orderForm = document.getElementById('orderForm');
-const successMessage = document.getElementById('successMessage');
-const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-const mobileNav = document.getElementById('mobileNav');
-const darkModeBtn = document.getElementById('darkModeBtn');
-
-const mainStoreView = document.getElementById('mainStoreView');
-const productPageView = document.getElementById('productPageView');
-const backToHomeBtn = document.getElementById('backToHomeBtn');
-const brandHomeBtn = document.getElementById('brandHomeBtn');
-const suggestedAllBtn = document.getElementById('suggestedAllBtn');
-
-// ---------- Discount Helper (Generates Original Strikethrough Price) ----------
-function getProductPricing(product) {
-  const currentPrice = Number(product.price) || 0;
-  const originalPrice = product.oldPrice
-    ? Number(product.oldPrice)
-    : Math.round((currentPrice * 1.2) / 100) * 100;
-  const discountPercent = originalPrice > currentPrice
-    ? Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
-    : 0;
-  return { currentPrice, originalPrice, discountPercent };
-}
-
-// ---------- Dark Mode ----------
-function applyDarkMode(enable) {
-  isDarkMode = enable;
-  localStorage.setItem('darkMode', enable);
-  document.documentElement.classList.toggle('dark', enable);
-  
-  if (darkModeBtn) {
-    darkModeBtn.innerHTML = enable 
-      ? `<svg xmlns="http://www.w3.org/2000/svg" class="
+const successMessage = document.getElementByI
